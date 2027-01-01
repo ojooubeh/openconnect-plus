@@ -30,6 +30,12 @@ compliance. Verify every applicable item against the exact release artifacts.
       local split files, and attached aggregate SHA-256/SHA-512 checksums.
 - [x] Verified installer install/launch/uninstall and portable extract/launch
       smoke tests.
+- [x] Published the complete corresponding-source archive in seven GitHub
+      release assets and attached SHA-256/SHA-512 checksum sidecars.
+- [x] Matched every uploaded part's GitHub SHA-256 digest to its local part.
+- [x] Reassembled all seven published parts using the documented Windows
+      `copy /b` command and verified the resulting 535,595,220-byte archive
+      against the expected SHA-256 and SHA-512 hashes.
 - [x] Inspected the corresponding-source ZIP for profile/configuration files
       and likely personal connection data; no such entries or matching content
       were found in the inspected archive.
