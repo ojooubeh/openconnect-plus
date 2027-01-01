@@ -104,6 +104,23 @@ The tested installer is produced by CPack's NSIS generator. The portable
 archive is produced by CPack's ZIP generator and then named
 `OpenConnect-Plus-Portable.zip`.
 
+## Candidate open-source TAP adapter path
+
+OpenConnect 9.21's Windows tunnel implementation also recognizes the
+`tap0901` TAP-Windows adapter component. This makes OpenVPN's TAP-Windows6
+a possible replacement for the separately licensed Wintun prebuilt DLL:
+
+- Upstream source: [OpenVPN/tap-windows6](https://github.com/OpenVPN/tap-windows6)
+- Candidate release: [9.27.0](https://github.com/OpenVPN/tap-windows6/releases/tag/9.27.0)
+- Source commit: `0cad8664c2a51832df61f2e1853b6da317d1c129`
+- License: GPL-2.0 with the upstream WDK-code exception.
+
+This is only a candidate, not the selected runtime. OpenConnect's TAP path
+uses an already provisioned TAP adapter, while its Wintun path can create its
+own adapter. Before replacing Wintun, the installer must provision and remove
+the TAP adapter/driver safely, and the new path must pass install, uninstall,
+connection, routing, DNS and reconnect tests on supported Windows versions.
+
 ## Licensing status
 
 The manifest records exact build inputs but does not replace the corresponding
