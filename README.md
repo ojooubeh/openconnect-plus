@@ -31,7 +31,7 @@
 
 **OpenConnect+** is a Windows-focused, community-maintained fork of **[OpenConnect GUI](https://gitlab.com/openconnect/openconnect-gui)**. It uses the upstream GUI **1.6.2** source baseline and the **OpenConnect 9.21** VPN engine.
 
-OpenConnect+ keeps the upstream project's purpose—a straightforward graphical client for enterprise SSL VPNs—while adding a distinct product identity, Windows packaging changes, profile backup/restore, appearance options, and a client-side request to enable Perfect Forward Secrecy (PFS) for every GUI-created VPN session.
+OpenConnect+ keeps the upstream project's purpose—a straightforward graphical client for enterprise SSL VPNs—while adding per-server password retention, encrypted profile backup/restore, appearance options, a GitHub-based update check, and a client-side request to enable Perfect Forward Secrecy (PFS) for every GUI-created VPN session.
 
 > **PFS note:** OpenConnect+ explicitly requests PFS from the OpenConnect engine for each new session. The final negotiated cipher suite and security properties remain dependent on the VPN server and its configuration. This setting cannot force a server to support PFS, and it does not bypass certificate validation.
 
@@ -44,9 +44,7 @@ OpenConnect+ keeps the upstream project's purpose—a straightforward graphical 
 - Application executable: `openconnect-plus.exe`
 - Default installation directory: `C:\\Program Files\\OpenConnect-Plus`
 
-The source tree builds successfully in the maintainer's Windows/MSYS2 environment. The installer and ZIP package have passed isolated installation/extraction and launch smoke tests. A live VPN connection and server-side PFS negotiation have **not** been independently verified against a test server. Automated CTest tests are not currently defined.
-
-Prebuilt binary publication is intentionally gated on completing the corresponding-source and redistribution/relinking checks listed in [RELEASE-LICENSE-CHECKLIST.md](RELEASE-LICENSE-CHECKLIST.md). Do not treat the presence of a license inventory as proof that every binary redistribution obligation is already satisfied.
+The project is under active maintenance. Binary releases are published only after the corresponding-source, third-party licensing, and library replacement/relinking requirements have been verified. See [RELEASE-LICENSE-CHECKLIST.md](RELEASE-LICENSE-CHECKLIST.md) for the release policy.
 
 ## Features
 
@@ -54,7 +52,9 @@ Prebuilt binary publication is intentionally gated on completing the correspondi
 
 - **Always-on client-side PFS request:** OpenConnect+ enables the PFS request in the OpenConnect engine for every VPN session created through the GUI. It is a global behavior, not a per-profile switch.
 - **Encrypted profile backup and restore:** export and restore selected VPN profiles using AES-256-GCM authenticated encryption and PBKDF2-HMAC-SHA256 with 600,000 iterations. A passphrase of at least 8 characters is required; restore includes duplicate-profile handling.
+- **Remember Password:** optionally store a server's login password on the device for automatic sign-in on later connections. This is opt-in per server; passwords are not included in profile exports unless the user chooses the relevant backup behavior.
 - **Appearance modes:** choose System, Light, or Dark appearance.
+- **Release update check:** check the project's GitHub Releases endpoint for a newer published version.
 
 ### Upstream functionality retained
 
@@ -73,9 +73,9 @@ OpenConnect+ is a fork, not a replacement VPN protocol implementation. It retain
 | **Portable ZIP** | Extract and run `openconnect-plus.exe`; no installer required. | [<img src="https://img.shields.io/badge/Download-Portable-2f6f8f?style=for-the-badge" alt="Download Portable ZIP">](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Portable.zip) |
 | **Source code** | Source snapshot for the current tagged version. | [<img src="https://img.shields.io/badge/Download-Source-536878?style=for-the-badge" alt="Download source">](https://github.com/ojooubeh/openconnect-plus/archive/refs/tags/v1.0.0.zip) |
 
-**Checksums:** SHA-512 checksum files will be attached beside each binary in the corresponding GitHub Release.
+**Checksums:** SHA-512 checksum files are provided alongside each published binary asset.
 
-> **Release status:** The source repository is public, but the installer and portable archive are not published yet. The direct binary links above will work only after the compliant release assets have been uploaded. See the [release compliance checklist](RELEASE-LICENSE-CHECKLIST.md) for the remaining requirements.
+> **Release status:** Download links become active when a compliant GitHub Release is published.
 
 - [All releases](https://github.com/ojooubeh/openconnect-plus/releases)
 - [Source repository](https://github.com/ojooubeh/openconnect-plus)
@@ -116,6 +116,8 @@ OpenConnect+ would not exist without the work of the upstream projects and their
 - **vpnc-scripts** — routing and DNS helper scripts used by OpenConnect: [vpnc-scripts](https://gitlab.com/openconnect/vpnc-scripts).
 
 We also thank every upstream contributor whose work is preserved in this fork, including contributors not individually named here.
+
+**AI-assisted development and documentation:** ChatGPT (OpenAI) was used as an AI development and documentation assistant during implementation, review, and preparation of this fork. All project decisions, integration, testing, and release responsibility remain with the human maintainer.
 
 ## Licensing and third-party components
 
