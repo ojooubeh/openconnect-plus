@@ -25,6 +25,9 @@ compliance. Verify every applicable item against the exact release artifacts.
       and the separate prebuilt-DLL license and README are retained.
 - [x] Verified all 33 source-package archives with zstd integrity tests and
       verified the aggregate source ZIP structure and SHA-256/SHA-512 hashes.
+- [x] Published the corresponding-source ZIP as seven GitHub release assets;
+      verified all seven uploaded part sizes and SHA-256 digests against the
+      local split files, and attached aggregate SHA-256/SHA-512 checksums.
 - [x] Verified installer install/launch/uninstall and portable extract/launch
       smoke tests.
 - [x] Inspected the corresponding-source ZIP for profile/configuration files
