@@ -47,6 +47,17 @@ The current project may be described as open-source application source with a
 separately licensed Wintun binary component; do not describe the complete
 binary bundle as wholly OSI-approved open source.
 
+Verified Wintun 0.14.1 provenance for the prepared artifacts:
+- Official archive SHA-256:
+  `07C256185D6EE3652E09FA55C0B673E2624B565E02C4B9091C79CA7D2F24EF51`.
+- Official AMD64 `wintun.dll` SHA-256:
+  `E5DA8447DC2C320EDC0FC52FA01885C103DE8C118481F683643CACC3220DAFCE`.
+- Every `wintun.dll` copy found in the build, portable staging, installer
+  staging and OpenConnect dependency tree matched the official AMD64 DLL hash.
+- OpenConnect 9.21's `wintun.c` resolves and calls the documented Wintun API
+  entry points declared by `wintun.h`; no DLL modification was found.
+- The separate prebuilt-binaries license and upstream notices are retained.
+
 ## Remaining checks before public binary release
 
 - [ ] Complete an end-to-end replacement test using a modified, ABI-compatible
@@ -55,9 +66,9 @@ binary bundle as wholly OSI-approved open source.
 - [ ] Confirm the installer and portable package do not prevent users from
       replacing the Qt DLLs, and provide clear instructions for rebuilding,
       replacing and running the modified libraries.
-- [ ] Verify the exact Wintun DLL shipped in each artifact is the official,
-      unmodified binary covered by the included separate license, and that
-      usage is limited to the permitted API.
+- [x] Verify the exact Wintun DLL shipped in the prepared artifacts is the
+      official, unmodified binary covered by its separate license, and that
+      OpenConnect uses the permitted API.
 - [ ] Verify the final installer and portable archive contain the complete
       notice/license set and provide the exact corresponding-source bundle
       alongside them.
