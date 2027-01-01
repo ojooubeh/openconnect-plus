@@ -12,14 +12,31 @@ The Windows executable imports Qt modules as separate DLLs, including
 the application does not statically link these Qt modules.
 
 The installer does not apply a code signature or an integrity check to those
-DLLs. An administrator can replace them after installation with ABI-compatible
-modified Qt 6.12.1 DLLs. The application must be restarted after replacement.
-Keep a backup of the original DLLs before testing.
+DLLs. They can be replaced by ABI-compatible modified Qt 6.12.1 DLLs when the
+user has write permission to the installation directory (typically
+administrator permission for a per-machine installation). The application
+must be restarted after replacement. Keep backups of the original DLLs.
 
-This establishes a replaceable shared-library arrangement at the packaging
-level. It does **not** by itself prove that every LGPL condition has been met;
-the matching source, package recipes, notices and user rights must still be
-provided.
+## Replacement test performed
+
+A modified Qt 6.12.1 `Qt6Core.dll` was built from the corresponding Qt source
+using the MSYS2 UCRT64 toolchain. The test build added a harmless exported
+marker symbol without changing the existing Qt API or the reported Qt version.
+The marker was confirmed in the object file and the DLL export table.
+
+The modified `Qt6Core.dll` was then substituted into:
+- a clean temporary installation created from the Windows Installer; and
+- a clean extraction of the Portable ZIP.
+
+In both cases, OpenConnect+ started successfully, remained running during the
+smoke test, and the process module list confirmed that `Qt6Core.dll` was
+loaded from the replacement application directory. The test used the modified
+QtCore DLL while the other shipped Qt modules remained unchanged.
+
+This is an end-to-end test of the replacement mechanism for QtCore in both
+package formats. It is not a claim that every Qt module was independently
+rebuilt and substituted as part of this test. The same dynamic-link deployment
+layout applies to the other listed Qt modules.
 
 ## Exact corresponding source
 
@@ -43,14 +60,20 @@ rebuilding.
 ## Replacement procedure
 
 1. Install OpenConnect+ normally.
-2. Close OpenConnect+ completely.
+2. Close OpenConnect+ completely and confirm that no process remains.
 3. Back up the Qt DLLs in the application installation directory.
-4. Replace the relevant Qt DLLs with compatible DLLs built from the modified
-   Qt 6.12.1 source.
-5. Start OpenConnect+ and verify that it loads and works with the modified
+4. Build ABI-compatible Qt 6.12.1 DLLs from the corresponding source, applying
+   the desired Qt changes.
+5. Replace the relevant Qt DLLs in the application directory. Preserve the
+   matching Qt plugins and module versions.
+6. Start OpenConnect+ and verify that it loads and works with the modified
    libraries.
 
-The project has verified that the executable uses separate Qt DLL imports,
-but a full end-to-end test using a user-modified Qt build has not yet been
-performed. Do not mark the Qt relinking/replacement obligation complete until
-that test and the final legal review have been completed.
+The test above confirms that the installer and portable layouts permit a
+modified QtCore DLL to be loaded. Users rebuilding other Qt modules must keep
+the Qt version, compiler ABI, build configuration and plugin set compatible.
+The matching Qt source, recipes, patches, notices and dependency information
+are provided in the corresponding-source bundle.
+
+This technical test does not replace a release-specific legal review or
+constitute legal advice.
