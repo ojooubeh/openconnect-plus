@@ -11,7 +11,7 @@ if(MINGW)
 endif()
 
 set(vpnc-scripts-TAG 4ed41c21e3857f96ab935b45092bbb07c3ccd5be)
-set(qt-solutions-TAG master)
+set(qt-solutions-TAG 777e95ba69952f11eaec0adfb0cb987fabcdecb3)
 
 if(CMAKE_CROSSCOMPILING AND MINGW)
     # Fedora mingw32/mingw64
