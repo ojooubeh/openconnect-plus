@@ -166,6 +166,9 @@ EditDialog::EditDialog(QString server, QWidget* parent)
     ui->minimizeBox->setChecked(ss->get_minimize());
     ui->useProxyBox->setChecked(ss->get_proxy());
     ui->disableUdpBox->setChecked(ss->get_disable_udp());
+    ui->requirePfsBox->setChecked(true);
+    ui->requirePfsBox->setEnabled(false);
+    ui->requirePfsBox->setToolTip(tr("Perfect Forward Secrecy is always enabled by OpenConnect+."));
     ui->reconnectTimeoutSpinBox->setValue(ss->get_reconnect_timeout());
     ui->dtlsAttemptPeriodSpinBox->setValue(ss->get_dtls_reconnect_timeout());
 

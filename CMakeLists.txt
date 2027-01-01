@@ -1,5 +1,13 @@
 cmake_minimum_required(VERSION 3.12 FATAL_ERROR)
 
+# Adopt modern ExternalProject and custom-command behavior when supported.
+if(POLICY CMP0135)
+    cmake_policy(SET CMP0135 NEW)
+endif()
+if(POLICY CMP0175)
+    cmake_policy(SET CMP0175 NEW)
+endif()
+
 if(APPLE)
      if(NOT CMAKE_OSX_DEPLOYMENT_TARGET)
         set(CMAKE_OSX_DEPLOYMENT_TARGET "10.12" CACHE STRING "" FORCE)
@@ -58,8 +66,12 @@ endif()
 
 add_subdirectory(src)
 
-install(FILES LICENSE.txt
+install(FILES LICENSE.txt THIRD-PARTY-NOTICES.txt FORK-NOTICE.md
     DESTINATION .
+    COMPONENT App
+)
+install(DIRECTORY THIRD-PARTY-LICENSES/
+    DESTINATION THIRD-PARTY-LICENSES
     COMPONENT App
 )
 
@@ -68,6 +80,3 @@ include(git_revision_main)
 include(build_timestamp_main)
 
 include(ProjectPackage)
-
-
-

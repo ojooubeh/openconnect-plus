@@ -33,7 +33,7 @@
   </property>
   <property name="windowIcon">
    <iconset resource="../openconnect-gui.qrc">
-    <normaloff>:/Resources/mono_lock.png</normaloff>:/Resources/mono_lock.png</iconset>
+    <normaloff>:/Resources/mono_lock_titlebar.png</normaloff>:/Resources/mono_lock_titlebar.png</iconset>
   </property>
   <property name="autoFillBackground">
    <bool>false</bool>
@@ -324,6 +324,9 @@
      <addaction name="actionNewProfileAdvanced"/>
      <addaction name="actionEditSelectedProfile"/>
      <addaction name="actionRemoveSelectedProfile"/>
+     <addaction name="separator"/>
+     <addaction name="actionBackupProfiles"/>
+     <addaction name="actionRestoreProfiles"/>
     </widget>
     <addaction name="menuProfiles"/>
     <addaction name="separator"/>
@@ -345,6 +348,15 @@
     <property name="title">
      <string>&amp;View</string>
     </property>
+    <widget class="QMenu" name="menuAppearance">
+     <property name="title">
+      <string>Appearance</string>
+     </property>
+     <addaction name="actionThemeSystem"/>
+     <addaction name="actionThemeLight"/>
+     <addaction name="actionThemeDark"/>
+    </widget>
+    <addaction name="menuAppearance"/>
     <addaction name="actionLogWindow"/>
    </widget>
    <widget class="QMenu" name="menuSettings">
@@ -373,6 +385,30 @@
    <addaction name="menuSettings"/>
    <addaction name="menuHelp"/>
   </widget>
+  <action name="actionThemeSystem">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>System</string>
+   </property>
+  </action>
+  <action name="actionThemeLight">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Light</string>
+   </property>
+  </action>
+  <action name="actionThemeDark">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Dark</string>
+   </property>
+  </action>
   <action name="actionQuit">
    <property name="text">
     <string>&amp;Quit</string>
@@ -435,6 +471,16 @@
    </property>
    <property name="shortcut">
     <string>Ctrl+E</string>
+   </property>
+  </action>
+  <action name="actionBackupProfiles">
+   <property name="text">
+    <string>Back up profiles...</string>
+   </property>
+  </action>
+  <action name="actionRestoreProfiles">
+   <property name="text">
+    <string>Restore profiles...</string>
    </property>
   </action>
   <action name="actionRemoveSelectedProfile">

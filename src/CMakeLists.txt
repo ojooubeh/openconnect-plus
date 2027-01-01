@@ -26,6 +26,8 @@ set(${PROJECT_NAME}_SRCS
     keypair.cpp
     main.cpp
     server_storage.cpp
+    backup_restore.cpp
+    backup_restore.h
 
     timestamp.cpp
 
@@ -79,6 +81,10 @@ add_executable(${PROJECT_NAME}
     ${${PROJECT_NAME}_RESOURCES}
 )
 
+# Ensure the qtsingleapplication library is built before linking the GUI.
+# The imported target's DEPENDS property alone does not schedule its ExternalProject.
+add_dependencies(${PROJECT_NAME} qt-solutions-${qt-solutions-TAG})
+
 # Keep the upstream CMake target/source namespace, but ship a distinct fork executable.
 # OpenConnect+ fork modification (2027-01-01): independent executable name.
 set_target_properties(${PROJECT_NAME} PROPERTIES OUTPUT_NAME "openconnect-plus")
@@ -103,6 +109,7 @@ if(MINGW)
     target_link_libraries (${PROJECT_NAME}
         # system libraries
         wsock32
+        dwmapi
     )
 endif()
 
@@ -272,6 +279,3 @@ install(CODE "
     fixup_bundle(\"${APPS}\" \"${additionalLib}\" \"${libSearchDirs}\")
     " COMPONENT App
 )
-
-
-

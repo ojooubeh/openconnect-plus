@@ -26,7 +26,8 @@ fi
 
 export STOKEN_TAG=v0.92
 WINTUN_VERSION=0.14.1
-
+WINTUN_URL="https://www.wintun.net/builds/wintun-${WINTUN_VERSION}.zip"
+WINTUN_SHA256="07c256185d6ee3652e09fa55c0b673e2624b565e02c4b9091c79ca7d2f24ef51"
 #root directory is the parent of the directory containing the build script
 ROOT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}")/.." >/dev/null 2>&1 && pwd )"
 
@@ -70,6 +71,7 @@ set -e
 pacman --needed --noconfirm -S \
     git \
     unzip \
+    curl \
     p7zip \
     base-devel \
     autotools \
@@ -84,8 +86,19 @@ pacman --needed --noconfirm -S \
     mingw-w64-${BUILD_ARCH}-zlib \
     mingw-w64-${BUILD_ARCH}-libxml2 \
     mingw-w64-${BUILD_ARCH}-zlib \
-    mingw-w64-${BUILD_ARCH}-lz4 \
+    mingw-w64-${BUILD_ARCH}-lz4
 
+# Download the pinned, signed Wintun release when it is not already cached.
+# Verify the archive against the SHA-256 published by wintun.net before use.
+WINTUN_ARCHIVE="${ROOT_DIR}/wintun/wintun-${WINTUN_VERSION}.zip"
+mkdir -p "${ROOT_DIR}/wintun"
+if [ ! -f "${WINTUN_ARCHIVE}" ]; then
+    curl --fail --location --retry 3 --output "${WINTUN_ARCHIVE}" "${WINTUN_URL}"
+fi
+echo "${WINTUN_SHA256}  ${WINTUN_ARCHIVE}" | sha256sum --check --status || {
+    echo "Wintun archive checksum verification failed: ${WINTUN_ARCHIVE}" >&2
+    exit 1
+}
 
 set +e
 

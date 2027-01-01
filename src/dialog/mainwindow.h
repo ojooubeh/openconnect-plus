@@ -23,6 +23,7 @@
 #include "OcSettings.h"
 
 #include <QCoreApplication>
+#include <QActionGroup>
 #include <QFutureWatcher>
 #include <QMainWindow>
 #include <QMenu>
@@ -97,6 +98,8 @@ public slots:
     void on_actionNewProfileAdvanced_triggered();
     void on_actionEditSelectedProfile_triggered();
     void on_actionRemoveSelectedProfile_triggered();
+    void on_actionBackupProfiles_triggered();
+    void on_actionRestoreProfiles_triggered();
 
     void on_actionLicense_triggered();
     void on_actionReport_an_issue_triggered();
@@ -116,10 +119,11 @@ private slots:
 
 private:
     void gotLatestVersion(QNetworkReply *reply);
-    void checkLatestVersion() const;
+    void checkLatestVersion();
 
     static QString normalize_byte_size(uint64_t bytes);
     void createTrayIcon();
+    void setThemePreference(const QString& mode);
 
     void readSettings();
     void writeSettings();

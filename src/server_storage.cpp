@@ -32,6 +32,7 @@ StoredServer::StoredServer()
     , m_minimize_on_connect{ false }
     , m_proxy{ false }
     , m_disable_udp{ false }
+    , m_require_pfs{ false }
     , m_reconnect_timeout{ 300 }
     , m_dtls_attempt_period{ 25 }
     , m_server_pin_algo(0)
@@ -178,9 +179,11 @@ int StoredServer::load(QString& name)
     }
 
     this->m_username = settings.value("username").toString();
+    this->m_groupname = settings.value("groupname").toString();
     this->m_batch_mode = settings.value("batch", false).toBool();
     this->m_proxy = settings.value("proxy", false).toBool();
     this->m_disable_udp = settings.value("disable-udp", false).toBool();
+    this->m_require_pfs = settings.value("require-pfs", false).toBool();
     this->m_minimize_on_connect = settings.value("minimize-on-connect", false).toBool();
     this->m_reconnect_timeout = settings.value("reconnect-timeout", 300).toInt();
     this->m_dtls_attempt_period = settings.value("dtls_attempt_period", 25).toInt();
@@ -188,7 +191,6 @@ int StoredServer::load(QString& name)
     bool ret = false;
 
     if (this->m_batch_mode == true) {
-        this->m_groupname = settings.value("groupname").toString();
         ret = CryptData::decode(this->m_server_gateway,
             settings.value("password").toByteArray(),
             this->m_password);
@@ -258,15 +260,19 @@ int StoredServer::save()
     settings.setValue("batch", this->m_batch_mode);
     settings.setValue("proxy", this->m_proxy);
     settings.setValue("disable-udp", this->m_disable_udp);
+    settings.setValue("require-pfs", this->m_require_pfs);
     settings.setValue("minimize-on-connect", this->m_minimize_on_connect);
     settings.setValue("reconnect-timeout", this->m_reconnect_timeout);
     settings.setValue("dtls_attempt_period", this->m_dtls_attempt_period);
     settings.setValue("username", this->m_username);
+    settings.setValue("groupname", this->m_groupname);
 
     if (this->m_batch_mode == true) {
         settings.setValue("password",
             CryptData::encode(this->m_server_gateway, this->m_password));
-        settings.setValue("groupname", this->m_groupname);
+    } else {
+        // Remove the stored password when password remembering is disabled.
+        settings.remove("password");
     }
 
     QByteArray data;
@@ -358,6 +364,16 @@ void StoredServer::set_disable_udp(bool v)
 bool StoredServer::get_disable_udp() const
 {
     return this->m_disable_udp;
+}
+
+void StoredServer::set_require_pfs(bool v)
+{
+    this->m_require_pfs = v;
+}
+
+bool StoredServer::get_require_pfs() const
+{
+    return this->m_require_pfs;
 }
 
 QString StoredServer::get_client_cert_pin()
@@ -504,4 +520,3 @@ void StoredServer::set_log_level(const int log_level)
 {
     this->m_log_level = log_level;
 }
-

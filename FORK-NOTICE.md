@@ -1,4 +1,4 @@
-# OpenConnect+ fork notice
+﻿# OpenConnect+ fork notice
 
 OpenConnect+ is a modified derivative of the OpenConnect GUI project.
 
@@ -21,7 +21,7 @@ OpenConnect+ is a modified derivative of the OpenConnect GUI project.
 
 The upstream GUI code is distributed under the GNU General Public License, version 2 or (at your option) any later version. The same license applies to this derivative as required by the upstream license. The complete license text is in `LICENSE.txt`.
 
-OpenConnect and the bundled third-party libraries retain their own copyright and license terms. This fork does not claim ownership of upstream code or third-party components. Original notices must remain intact.
+OpenConnect and all bundled third-party libraries retain their own copyright and license terms. This fork does not claim ownership of upstream code or third-party components. Original notices must remain intact. See `THIRD-PARTY-NOTICES.txt` and `THIRD-PARTY-LICENSES/` for the bundled runtime inventory and available license texts. The top-level GPLv2 text does not relicense the separate components.
 
 Fork-specific changes were prepared on 2027-01-01.
 

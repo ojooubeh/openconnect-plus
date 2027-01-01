@@ -16,5 +16,6 @@
         <file>images/profiles.png</file>
         <file>images/text-new.png</file>
         <file>Resources/mono_lock.png</file>
+        <file>Resources/mono_lock_titlebar.png</file>
     </qresource>
 </RCC>

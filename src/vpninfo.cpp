@@ -68,7 +68,7 @@ static void progress_vfn(void* privdata, int level, const char* fmt, ...)
     va_end(args);
 
     len = strlen(buf);
-    if (buf[len - 1] == '\n')
+    if (len > 0 && buf[len - 1] == '\n')
         buf[len - 1] = 0;
     Logger::instance().addMessage(buf);
 }
@@ -173,7 +173,7 @@ static int process_auth_form(void* privdata, struct oc_auth_form* form)
             if (!ok)
                 goto fail;
 
-            idx = ditems.indexOf(text);
+            idx = items.indexOf(text);
             if (idx == -1)
                 goto fail;
 
@@ -232,7 +232,10 @@ static int process_auth_form(void* privdata, struct oc_auth_form* form)
 
             dialog.set_banner(QString::fromUtf8(form->banner), QString::fromUtf8(form->message));
             dialog.show();
-            ok = dialog.result(text);
+            bool rememberPassword = false;
+            const bool isPrimaryPassword =
+                (strcasecmp(opt->name, "password") == 0 || strcasecmp(opt->name, "credential") == 0);
+            ok = isPrimaryPassword ? dialog.result(text, &rememberPassword) : dialog.result(text);
 
             if (!ok)
                 goto fail;
@@ -240,6 +243,7 @@ static int process_auth_form(void* privdata, struct oc_auth_form* form)
             if ((strcasecmp(opt->name, "password") == 0 || strcasecmp(opt->name, "credential") == 0)
                 && (vpn->password_set == 0 || vpn->form_pass_attempt != 0)) {
                 vpn->ss->set_password(text);
+                vpn->ss->set_batch_mode(rememberPassword);
                 vpn->password_set = 1;
             }
             openconnect_set_option_value(opt, text.toUtf8().data());
@@ -445,10 +449,6 @@ VpnInfo::VpnInfo(QString name, StoredServer* ss, MainWindow* m)
         throw std::runtime_error("initial setup fails");
     }
 
-    // OpenConnect+ fork change (2027-01-01): enforce PFS for every GUI-created VPN session.
-    openconnect_set_pfs(this->vpninfo, 1);
-    Logger::instance().addMessage(QLatin1String("Perfect Forward Secrecy (PFS) enabled"));
-
     //get loglevel preference from profile
     int loglevel = ss->get_log_level();
 
@@ -511,6 +511,9 @@ int VpnInfo::connect()
     int ret;
     QString cert_file, key_file;
     QString ca_file;
+
+    // OpenConnect+ enforces Perfect Forward Secrecy for every connection.
+    openconnect_set_pfs(vpninfo, 1);
 
     //disable DTLS early on if specified on profile
     if (this->ss->get_disable_udp() == true) {
@@ -725,4 +728,3 @@ QByteArray VpnInfo::generateUniqueInterfaceName()
 
     return ret;
 }
-

@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2014 Red Hat
- * Copyright (C) 2016 by Lubomír Carik <Lubomir.Carik@gmail.com>
+ * Copyright (C) 2016 by Lubomir Carik <Lubomir.Carik@gmail.com>
  *
  * This file is part of openconnect-gui.
  *
@@ -23,6 +23,7 @@
 #include "dialog/MyInputDialog.h"
 #include "dialog/mainwindow.h"
 #include "openconnect-gui.h"
+#include "Theme.h"
 
 #include "FileLogger.h"
 #include "logger.h"
@@ -33,6 +34,7 @@ extern "C" {
 
 #include <QApplication>
 #include <QIcon>
+#include <QTimer>
 #if !defined(_WIN32) && !defined(PROJ_GNUTLS_DEBUG)
 #include <QMessageBox>
 #endif
@@ -139,6 +141,17 @@ int main(int argc, char* argv[])
     QCoreApplication::setOrganizationDomain(PRODUCT_NAME_COMPANY_DOMAIN);
 
     QtSingleApplication app(argc, argv);
+    {
+        OcSettings startupThemeSettings;
+        const QString startupTheme = startupThemeSettings.value("Settings/theme", "light").toString().toLower();
+        if (startupTheme == "dark")
+            app.styleHints()->setColorScheme(Qt::ColorScheme::Dark);
+        else if (startupTheme == "light")
+            app.styleHints()->setColorScheme(Qt::ColorScheme::Light);
+        else
+            app.styleHints()->unsetColorScheme();
+    }
+    // The selected native style is applied by applyOpenConnectTheme().
     if (app.isRunning()) {
         OcSettings settings;
         if (settings.value("Settings/singleInstanceMode", true).toBool()) {
@@ -146,9 +159,27 @@ int main(int argc, char* argv[])
             return 0;
         }
     }
+    OcSettings appearanceSettings;
+    const QString initialTheme = appearanceSettings.value("Settings/theme", "light").toString().toLower();
+    applyOpenConnectTheme(app, initialTheme);
+    QObject::connect(app.styleHints(), &QStyleHints::colorSchemeChanged, &app,
+        [&app](Qt::ColorScheme) {
+            OcSettings settings;
+            if (settings.value("Settings/theme", "light").toString().toLower() == "system")
+                applyOpenConnectTheme(app, QStringLiteral("system"));
+        });
+    auto* themeMonitor = new QTimer(&app);
+    themeMonitor->setInterval(2000);
+    QObject::connect(themeMonitor, &QTimer::timeout, &app, [&app]() {
+        OcSettings settings;
+        if (settings.value("Settings/theme", "light").toString().toLower() == "system")
+            applyOpenConnectTheme(app, QStringLiteral("system"));
+    });
+    themeMonitor->start();
+
     app.setApplicationDisplayName(APP_NAME);
-    // OpenConnect+ fork application identity icon (2027-01-01).
-    app.setWindowIcon(QIcon(QStringLiteral(":/Resources/mono_lock.png")));
+    // OpenConnect+ application identity icon.
+    app.setWindowIcon(QIcon(QStringLiteral(":/Resources/mono_lock_titlebar.png")));
     app.setQuitOnLastWindowClosed(false);
 
     if (QSystemTrayIcon::isSystemTrayAvailable()) {

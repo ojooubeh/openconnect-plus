@@ -47,6 +47,9 @@ public:
     bool get_disable_udp() const;
     void set_disable_udp(bool v);
 
+    bool get_require_pfs() const;
+    void set_require_pfs(bool v);
+
     QString get_cert_file();
     QString get_key_file();
     QString get_key_url() const;
@@ -116,6 +119,7 @@ private:
     bool m_minimize_on_connect;
     bool m_proxy;
     bool m_disable_udp;
+    bool m_require_pfs;
     int m_reconnect_timeout;
     int m_dtls_attempt_period;
     QString m_username;

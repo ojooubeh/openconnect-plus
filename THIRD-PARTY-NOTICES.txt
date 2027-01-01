@@ -1,0 +1,138 @@
+﻿OpenConnect+ — THIRD-PARTY NOTICES
+=================================
+
+This distribution is an aggregate of separately licensed software. The GNU
+GPL notice in the top-level LICENSE.txt applies to the OpenConnect GUI
+derivative; it does NOT relicense the independent libraries or helper
+components listed below.
+
+1. OpenConnect GUI
+------------------
+Based on OpenConnect GUI 1.6.2.
+License: GNU GPL-2.0-or-later, as stated in the applicable upstream source
+file headers. The accompanying LICENSE.txt contains the GPL version 2 text.
+Upstream: https://gitlab.com/openconnect/openconnect-gui
+Copyright notices from upstream contributors are retained in source files.
+
+2. OpenConnect VPN engine
+-------------------------
+Bundled engine: OpenConnect 9.21 (libopenconnect-5.dll).
+License: GNU LGPL-2.1.
+The engine license text is included as
+THIRD-PARTY-LICENSES/OpenConnect-COPYING.LGPL.
+Upstream: https://gitlab.com/openconnect/openconnect/
+
+3. Qt runtime
+-------------
+Bundled Qt runtime: Qt 6.12.1 (Qt6Core, Qt6Gui, Qt6Network, Qt6Widgets and
+Qt6StateMachine DLLs; Qt base and SCXML/StateMachine components).
+The MSYS2 package metadata declares the Qt packages under LGPL-3.0-only with
+Qt-GPL-exception-1.0 and a set of additional third-party licenses. The
+applicable license for each Qt module and any third-party code is determined
+by the actual component used; see the full license texts copied under
+THIRD-PARTY-LICENSES/qt6-base and THIRD-PARTY-LICENSES/qt6-scxml.
+Package records:
+- mingw-w64-ucrt-x86_64-qt6-base 6.12.1-3
+- mingw-w64-ucrt-x86_64-qt6-scxml 6.12.1-1
+Qt source repositories:
+https://code.qt.io/cgit/qt/qtbase.git
+https://code.qt.io/cgit/qt/qtscxml.git
+Qt licensing information:
+https://doc.qt.io/qt-6/licensing.html
+
+4. Other bundled runtime libraries
+----------------------------------
+The following package versions and SPDX expressions are taken from the local
+MSYS2 package database used to build this Windows package. Full license texts
+available in the build environment were copied into the corresponding
+subdirectories under THIRD-PARTY-LICENSES. Where a package has multiple
+licenses, the expression is the package-level metadata; the license applying
+to a particular binary/library depends on the component being redistributed.
+
+Package / version / package license metadata:
+
+- GMP 6.3.0-3 — LGPL-3.0-or-later AND GPL-2.0-or-later
+- GnuTLS 3.8.14-5 — GPL-3.0-or-later; LGPL-2.1-or-later
+- libtasn1 4.21.0-3 — GPL-3.0-or-later AND LGPL-2.1-or-later
+- gettext runtime 1.0-2 — GPL-3.0-or-later AND LGPL-2.1-or-later
+- ICU 79.1-1 — ICU
+- libiconv 1.19.1-1 — LGPL-2.1-or-later (documentation: GPL-3.0-or-later)
+- libidn2 2.3.8-5 — GPL-2.0-or-later; LGPL-3.0-or-later
+- libpng 1.6.59-2 — custom license; see upstream/package license text
+- libunistring 1.5-1 — LGPL-3.0-or-later OR GPL-3.0-or-later
+- libxml2 2.15.4-3 — MIT
+- LZ4 1.12.0-1 — BSD-2-Clause AND GPL-2.0-or-later
+- Nettle 4.0-1 — GPL-2.0-or-later; LGPL-3.0-or-later
+- OpenSSL 4.1.1-3 — Apache-2.0
+- p11-kit 0.26.6-2 — BSD-3-Clause
+- spdlog 1.17.0-3 — MIT
+- zlib 1.4-4 — Zlib
+- zstd 1.6.0-1 — BSD-3-Clause OR GPL-2.0-or-later
+- Brotli 1.2.1-2 — MIT
+- bzip2 1.0.8-4 — custom; see included package license
+- double-conversion 3.4.0-1 — BSD-3-Clause
+- Expat 2.11.0-1 — MIT
+- FreeType 2.15.0-1 — GPL-2.0-or-later OR FTL
+- GLib 2.90.3-2 — LGPL-2.1-or-later
+- Graphite2 1.3.15-1 — LGPL-2.1-or-later
+- HarfBuzz 15.2.0-4 — MIT
+- leancrypto 1.9.1-1 — GPL-2.0-or-later plus BSD-variant and project-specific terms
+- libb2 0.98.1-3 — CC0
+- libffi 3.8.3-1 — MIT
+- GCC runtime 16.2.0-9 — GPL-3.0-or-later WITH GCC-exception-3.1 (plus GFDL metadata)
+- libwinpthread 14.0.0.r861.g1ab7bf398-1 — MIT AND BSD-3-Clause
+- Qt StateMachine runtime is supplied by the Qt SCXML package; the Qt package notice and module-specific license files are included.
+- md4c 0.6.0-1 — MIT
+- PCRE2 10.50-2 — BSD-3-Clause
+
+5. Wintun
+----------
+The installer includes the prebuilt wintun.dll from the official Wintun
+distribution. Its separate upstream LICENSE.txt and README.md are included
+as THIRD-PARTY-LICENSES/Wintun-LICENSE.txt and Wintun-README.md.
+The upstream project distinguishes the GPLv2 source tree from its more
+permissively licensed prebuilt DLL distribution. Do not infer the DLL's
+license from the source repository's GPLv2 COPYING file.
+Upstream: https://git.zx2c4.com/wintun/about/
+Binary distribution: https://www.wintun.net/
+
+6. Other files and runtime inventory
+------------------------------------
+The installer also includes vpnc-script.js, Qt/MinGW runtime DLLs and the
+Windows system libraries imported by the executable. The following DLLs
+were present in the installed package at the time this notice was prepared:
+
+libb2-1.dll, libbrotlicommon.dll, libbrotlidec.dll, libbrotlienc.dll,
+libbz2-1.dll, libdouble-conversion.dll, libffi-8.dll, libfreetype-6.dll,
+libgcc_s_seh-1.dll, libglib-2.0-0.dll, libgmp-10.dll, libgnutls-30.dll,
+libgraphite2.dll, libharfbuzz-0.dll, libhogweed-7.dll, libiconv-2.dll,
+libicudt79.dll, libicuin79.dll, libicuuc79.dll, libidn2-0.dll, libintl-8.dll,
+libleancrypto-1.9.dll, liblz4.dll, libmd4c.dll, libnettle-9.dll,
+libopenconnect-5.dll, libp11-kit-0.dll, libpcre2-16-0.dll, libpcre2-8-0.dll,
+libpng16-16.dll, libstdc++-6.dll, libtasn1-6.dll, libunistring-5.dll,
+libwinpthread-1.dll, libxml2-16.dll, libz-1.dll, libzstd.dll,
+Qt6Core.dll, Qt6Gui.dll, Qt6Network.dll, Qt6StateMachine.dll,
+Qt6Widgets.dll, wintun.dll and zlib1.dll.
+
+The vpnc-script component originates from the OpenConnect vpnc-scripts
+project and retains its own upstream license and copyright notices:
+https://gitlab.com/openconnect/vpnc-scripts
+
+7. Source code and redistribution
+---------------------------------
+The source for OpenConnect+ itself must accompany binary redistribution or
+be made available in the manner required by the GPL. The corresponding
+source and build scripts for LGPL-covered libraries (including Qt and
+OpenConnect) must also be made available as required by their respective
+licenses. Dynamic linking alone does not satisfy every LGPL obligation:
+users must be able to replace/relink the covered libraries where required.
+
+Before publishing a binary release, the maintainers must verify and provide
+the complete corresponding source packages/build scripts for the exact
+bundled library versions, and ensure the distribution offers the required
+relinking/replacement mechanism for Qt. This notice is an inventory and
+license pointer; it is not a legal opinion or a certification that all
+distribution obligations have already been fulfilled.
+
+License metadata reference (MSYS2):
+https://www.msys2.org/dev/package-licensing/

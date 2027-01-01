@@ -10,23 +10,20 @@
  *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
-
 #pragma once
 
 #include <QApplication>
 #include <QInputDialog>
 #include <QMessageBox>
-#include <QMutex>
 
-/* These input dialogs work from a different to main thread */
-class MyInputDialog : public QObject {
-
+// Input dialogs are requested by the VPN worker thread but executed on the GUI thread.
+class MyInputDialog {
 public:
     MyInputDialog(QWidget* w, QString title, QString short_desc, QStringList list);
     MyInputDialog(QWidget* w, QString title, QString short_desc, QLineEdit::EchoMode type);
@@ -34,19 +31,15 @@ public:
 
     void show();
     void set_banner(QString banner, QString message);
-    virtual bool event(QEvent* ev);
-    bool result(QString& text);
+    bool result(QString& text, bool* remember_password = nullptr);
 
 private:
-    QString text;
-    QString banner;
-    QString message;
-    bool res;
-    QMutex mutex;
     QWidget* w;
     QString title;
     QString short_desc;
     QStringList list;
+    QString banner;
+    QString message;
     bool have_list;
     QLineEdit::EchoMode type;
 };

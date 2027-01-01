@@ -179,7 +179,10 @@ int Cert::tmpfile_export(QString& filename)
     filename = TMP_CERT_PREFIX;
     tmpfile.setFileTemplate(QDir::tempPath() + filename);
 
-    tmpfile.open();
+    if (!tmpfile.open()) {
+        this->last_err = tmpfile.errorString();
+        return -1;
+    }
     ret = tmpfile.write(qa);
     tmpfile.close();
     if (ret == -1) {

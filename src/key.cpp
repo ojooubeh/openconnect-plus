@@ -201,7 +201,10 @@ int Key::tmpfile_export(QString& filename)
     qa.append((const char*)out.data, out.size);
     gnutls_free(out.data);
 
-    tmpfile.open();
+    if (!tmpfile.open()) {
+        this->last_err = tmpfile.errorString();
+        return -1;
+    }
     ret = tmpfile.write(qa);
     tmpfile.close();
     if (ret == -1) {

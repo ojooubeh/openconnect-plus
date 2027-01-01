@@ -640,7 +640,7 @@ The default timeout is 300 seconds, which means that openconnect can recover VPN
            <string>Enable this to remember passwords for this server</string>
           </property>
           <property name="text">
-           <string>Batch mode</string>
+           <string>Remember password (automatic sign-in)</string>
           </property>
          </widget>
         </item>
@@ -658,6 +658,16 @@ The default timeout is 300 seconds, which means that openconnect can recover VPN
           </property>
           <property name="text">
            <string>Use Proxy</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="0">
+         <widget class="QCheckBox" name="requirePfsBox">
+          <property name="toolTip">
+           <string>Perfect Forward Secrecy is always enabled by OpenConnect+.</string>
+          </property>
+          <property name="text">
+           <string>PFS (always enabled)</string>
           </property>
          </widget>
         </item>
@@ -700,6 +710,7 @@ The default timeout is 300 seconds, which means that openconnect can recover VPN
   <tabstop>minimizeBox</tabstop>
   <tabstop>batchModeBox</tabstop>
   <tabstop>disableUdpBox</tabstop>
+  <tabstop>requirePfsBox</tabstop>
   <tabstop>useProxyBox</tabstop>
   <tabstop>loadWinCertList</tabstop>
   <tabstop>loadWinCert</tabstop>

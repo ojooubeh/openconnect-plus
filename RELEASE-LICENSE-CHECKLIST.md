@@ -1,0 +1,58 @@
+# Release license-compliance checklist
+
+This checklist is a maintainer aid, not legal advice or a certification of
+compliance. Do not publish a binary release until every applicable item below
+has been verified against the exact release artifacts.
+
+## Completed in the local working tree
+
+- [x] Replaced the inherited About attribution with an OpenConnect+ fork
+      attribution; upstream authorship and copyright notices remain intact.
+- [x] Separated the GUI license from the OpenConnect engine and other runtime
+      component licenses in the in-app License information dialog.
+- [x] Added THIRD-PARTY-NOTICES.txt with the package inventory, versions,
+      license metadata and upstream source pointers.
+- [x] Added available license texts under THIRD-PARTY-LICENSES/.
+- [x] Added the Third-party notices action in the License information dialog.
+- [x] Added license notices and texts to the Windows installer payload.
+- [x] Rebuilt, installed and launched the updated application successfully.
+
+## Must be completed before public binary release
+
+- [ ] Publish the exact corresponding OpenConnect+ GUI source, including all
+      modified files, generated-resource inputs, CMake/NSIS scripts and the
+      scripts used to compile and install the program. A public source link
+      must point to the exact commit/tag used for the binary.
+- [ ] Provide the exact corresponding source and build scripts for the bundled
+      OpenConnect 9.21 engine and every LGPL-covered runtime component, or use
+      a valid written offer that satisfies the relevant license terms.
+- [ ] In particular, provide the exact Qt 6.12.1 source for qt6-base and
+      qt6-scxml/StateMachine, including the MSYS2 build patches/configuration
+      used. Confirm users can replace the dynamically linked Qt DLLs with
+      compatible modified builds and that the installer does not prevent this.
+- [ ] Provide matching source/build material for GnuTLS, GMP, Nettle,
+      libiconv, libidn2, libunistring and any other LGPL-covered shared
+      libraries in the installed DLL inventory.
+- [ ] Confirm the source package for each transitive runtime library matches
+      the exact package version and patch level recorded in the build manifest.
+- [ ] Confirm the Wintun binary license terms against the exact binary
+      distribution used. The accompanying Wintun license/README are included;
+      retain them and do not substitute a source-tree license for the binary
+      license.
+- [ ] Confirm the exact vpnc-script.js revision and its GPL-2.0-or-later
+      notices remain present in the distributed source and binary package.
+- [ ] Verify the final installer and any portable archive both contain the
+      complete notice/license set and provide the required source access.
+- [ ] Have the final distribution model reviewed for compliance with GPL,
+      LGPL and Qt's applicable licensing/relinking requirements.
+
+## Important scope note
+
+The installed package is a collection of separately licensed works. The
+top-level LICENSE.txt is the GPL version 2 text for the GUI source; it does not
+replace the LGPL and other component licenses. THIRD-PARTY-NOTICES.txt is an
+inventory and license pointer, not a substitute for corresponding source code
+or a valid source-code offer.
+
+Do not describe the installer as fully license-cleared until the release
+blockers above have been closed and verified.

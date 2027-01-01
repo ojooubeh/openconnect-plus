@@ -25,6 +25,8 @@
 #include "openconnect-gui.h"
 #include "server_storage.h"
 #include "timestamp.h"
+#include "Theme.h"
+#include "backup_restore.h"
 #include "ui_mainwindow.h"
 #include "vpninfo.h"
 #include "logger.h"
@@ -35,6 +37,7 @@ extern "C" {
 #include <spdlog/spdlog.h>
 
 #include <QCloseEvent>
+#include <QCoreApplication>
 #include <QDateTime>
 #include <QDesktopServices>
 #include <QDialog>
@@ -55,6 +58,8 @@ extern "C" {
 #include <QNetworkRequest>
 #include <QNetworkReply>
 #include <QNetworkAccessManager>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QProgressDialog>
 
 #include <cmath>
@@ -99,8 +104,26 @@ MainWindow::MainWindow(QWidget* parent, bool useTray, const QString profileName)
 {
     ui->setupUi(this);
 
+    // Apply the OpenConnect+ identity icon directly to the main window.
+    setWindowIcon(QIcon(QStringLiteral(":/Resources/mono_lock_titlebar.png")));
+
+    auto* themeGroup = new QActionGroup(this);
+    themeGroup->setExclusive(true);
+    themeGroup->addAction(ui->actionThemeSystem);
+    themeGroup->addAction(ui->actionThemeLight);
+    themeGroup->addAction(ui->actionThemeDark);
+
+    connect(ui->actionThemeSystem, &QAction::triggered, this,
+        [this]() { setThemePreference(QStringLiteral("system")); });
+    connect(ui->actionThemeLight, &QAction::triggered, this,
+        [this]() { setThemePreference(QStringLiteral("light")); });
+    connect(ui->actionThemeDark, &QAction::triggered, this,
+        [this]() { setThemePreference(QStringLiteral("dark")); });
+
     connect(ui->viewLogButton, &QPushButton::clicked,
         this, &MainWindow::createLogDialog);
+    connect(ui->actionBackupProfiles, &QAction::triggered, this, &MainWindow::on_actionBackupProfiles_triggered);
+    connect(ui->actionRestoreProfiles, &QAction::triggered, this, &MainWindow::on_actionRestoreProfiles_triggered);
 
     timer = new QTimer(this);
     blink_timer = new QTimer(this);
@@ -249,9 +272,17 @@ MainWindow::MainWindow(QWidget* parent, bool useTray, const QString profileName)
     serverProfilesMenu->addAction(ui->actionNewProfileAdvanced);
     serverProfilesMenu->addAction(ui->actionEditSelectedProfile);
     serverProfilesMenu->addAction(ui->actionRemoveSelectedProfile);
+    serverProfilesMenu->addSeparator();
+    serverProfilesMenu->addAction(ui->actionBackupProfiles);
+    serverProfilesMenu->addAction(ui->actionRestoreProfiles);
     ui->serverListControl->setMenu(serverProfilesMenu);
 
     readSettings();
+    {
+        OcSettings themeSettings;
+        applyOpenConnectTheme(*qApp,
+            themeSettings.value("Settings/theme", "light").toString().toLower(), this);
+    }
     // TODO: initial app window state machine
     m_appWindowStateMachine = new QStateMachine(this);
 
@@ -394,36 +425,26 @@ MainWindow::~MainWindow()
     delete manager;
 }
 
-// OpenConnect+ fork: query the configured GitHub latest-release redirect (2027-01-01).
-void MainWindow::checkLatestVersion() const
+void MainWindow::checkLatestVersion()
 {
-    if (QStringLiteral(GITLAB_LATEST_RELEASE_URL).isEmpty()) {
-        Logger::instance().addMessage(QObject::tr("Update check is unavailable until the OpenConnect+ GitHub repository is configured"));
-        return;
-    }
-
-    QNetworkRequest req(QUrl(GITLAB_LATEST_RELEASE_URL));
-
-    req.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
-
-    connect(manager, &QNetworkAccessManager::finished,
-            this, &MainWindow::gotLatestVersion);
+    const QUrl releasesApiUrl(QStringLiteral("https://api.github.com/repos/ojooubeh/openconnect-plus/releases/latest"));
+    QNetworkRequest req(releasesApiUrl);
+    req.setRawHeader("Accept", "application/vnd.github+json");
+    req.setRawHeader("X-GitHub-Api-Version", "2022-11-28");
+    req.setRawHeader("User-Agent", "OpenConnect-Plus");
 
     Logger::instance().addMessage(QObject::tr("Checking for current version"));
-    manager->get(req);
+    QNetworkReply* reply = manager->get(req);
+    connect(reply, &QNetworkReply::finished, this, [this, reply]() {
+        gotLatestVersion(reply);
+    });
 }
 
 void MainWindow::tryCheckLatestVersion()
 {
-    if (QStringLiteral(GITLAB_LATEST_RELEASE_URL).isEmpty()) {
-        Logger::instance().addMessage(QObject::tr("Update check is disabled until the OpenConnect+ GitHub repository is configured"));
-        return;
-    }
-
     time_t now = time(0);
 
-    // Check during start up only a time every a few days to avoid
-    // overloading gitlab.
+    // Check during start up only once every few days to avoid unnecessary API requests.
     if (last_check_time == 0) {
         OcSettings settings;
         last_check_time = settings.value("Settings/last-check-time").toLongLong();
@@ -439,26 +460,37 @@ void MainWindow::tryCheckLatestVersion()
 
 void MainWindow::gotLatestVersion(QNetworkReply *reply)
 {
-    QString version;
-    version = reply->rawHeader("Location");
+    latest_version.clear();
 
-    Logger::instance().addMessage(QObject::tr("Version location: %1").arg(version));
+    if (reply->error() != QNetworkReply::NoError) {
+        Logger::instance().addMessage(QObject::tr("Unable to check for updates: %1").arg(reply->errorString()));
+    } else {
+        QJsonParseError parseError;
+        const QJsonDocument document = QJsonDocument::fromJson(reply->readAll(), &parseError);
+        const QString tag = document.isObject()
+            ? document.object().value(QStringLiteral("tag_name")).toString().trimmed()
+            : QString();
 
-    if (version.isEmpty() != true) {
-        qsizetype n=version.lastIndexOf("/");
-        if (n != -1) {
-            // skip '/v'
-            this->latest_version = version.mid(n+2);
-            Logger::instance().addMessage(QObject::tr("Latest available version is %1, current %2").arg(this->latest_version).arg(INTERNAL_PROJECT_VERSION));
+        if (parseError.error == QJsonParseError::NoError && !tag.isEmpty()) {
+            last_check_time = time(nullptr);
+            OcSettings settings;
+            settings.setValue("Settings/last-check-time", qint64(last_check_time));
 
-            if (m_trayIcon && m_trayIcon->supportsMessages() && latest_version.compare(INTERNAL_PROJECT_VERSION) != 0) {
-                m_trayIcon->showMessage(tr("New version available"), tr("%1 version %2 is available!").arg(QLatin1String(PRODUCT_NAME_SHORT)).arg(this->latest_version));
+            latest_version = tag;
+            if (latest_version.startsWith(QLatin1Char('v'), Qt::CaseInsensitive))
+                latest_version.remove(0, 1);
+
+            Logger::instance().addMessage(QObject::tr("Latest available version is %1, current %2")
+                .arg(latest_version).arg(INTERNAL_PROJECT_VERSION));
+
+            if (m_trayIcon && m_trayIcon->supportsMessages()
+                && latest_version.compare(INTERNAL_PROJECT_VERSION) != 0) {
+                m_trayIcon->showMessage(tr("New version available"),
+                    tr("%1 version %2 is available!").arg(QLatin1String(PRODUCT_NAME_SHORT)).arg(latest_version));
             }
         } else {
-            Logger::instance().addMessage(QObject::tr("Unable to identify current version from %1").arg(version));
+            Logger::instance().addMessage(QObject::tr("Unable to parse the latest GitHub release response"));
         }
-    } else {
-        Logger::instance().addMessage(QObject::tr("Unable to identify current version: %1").arg(reply->errorString()));
     }
 
     emit version_download_completed_sig();
@@ -930,6 +962,19 @@ void MainWindow::request_update_stats()
     }
 }
 
+void MainWindow::setThemePreference(const QString& mode)
+{
+    OcSettings settings;
+    settings.setValue("Settings/theme", mode);
+    if (mode == QStringLiteral("dark"))
+        qApp->styleHints()->setColorScheme(Qt::ColorScheme::Dark);
+    else if (mode == QStringLiteral("light"))
+        qApp->styleHints()->setColorScheme(Qt::ColorScheme::Light);
+    else
+        qApp->styleHints()->unsetColorScheme();
+    applyOpenConnectTheme(*qApp, mode, this);
+}
+
 void MainWindow::readSettings()
 {
     OcSettings settings;
@@ -941,6 +986,10 @@ void MainWindow::readSettings()
     settings.endGroup();
 
     settings.beginGroup("Settings");
+    const QString theme = settings.value("theme", "light").toString().toLower();
+    ui->actionThemeSystem->setChecked(theme != "light" && theme != "dark");
+    ui->actionThemeLight->setChecked(theme == "light");
+    ui->actionThemeDark->setChecked(theme == "dark");
     ui->actionMinimizeToTheNotificationArea->setChecked(settings.value("minimizeToTheNotificationArea", true).toBool());
     ui->actionMinimizeTheApplicationInsteadOfClosing->setChecked(settings.value("minimizeTheApplicationInsteadOfClosing", true).toBool());
     ui->actionStartMinimized->setChecked(settings.value("startMinimized", false).toBool());
@@ -971,6 +1020,7 @@ void MainWindow::writeSettings()
     settings.endGroup();
 
     settings.beginGroup("Settings");
+
     if (last_check_time > 0)
         settings.setValue("last-check-time", qint64(last_check_time));
     settings.setValue("minimizeToTheNotificationArea", ui->actionMinimizeToTheNotificationArea->isChecked());
@@ -1131,7 +1181,7 @@ void MainWindow::on_actionAbout_triggered()
         txt += tr("Version <i>%1</i> (%2 bit)<br>").arg(PROJECT_VERSION).arg(QSysInfo::buildCpuArchitecture() == QLatin1String("i386") ? 32 : 64);
     }
 
-    txt += tr("<br><i>%1</i> is free software developed by the OpenConnect GUI project community. See the license for more information.<br>").arg(APP_NAME);
+    txt += tr("<br><i>%1</i> is an independently maintained fork of the OpenConnect GUI project, maintained by the OpenConnect+ Project. See the license information for component details.<br>").arg(APP_NAME);
 
     txt += tr("<br>Visit <a href=\"%1\">our community web site</a> for more information, to contribute, file a bug or suggest a new feature.<br>").arg(CMAKE_PROJECT_HOMEPAGE_URL);
 
@@ -1219,25 +1269,38 @@ void MainWindow::on_actionCheckForUpdates_triggered()
     checkForUpdatesDialog();
 }
 
+void MainWindow::on_actionBackupProfiles_triggered()
+{
+    BackupRestore::exportProfiles(this);
+}
+
+void MainWindow::on_actionRestoreProfiles_triggered()
+{
+    if (BackupRestore::importProfiles(this))
+        reload_settings();
+}
+
 void MainWindow::on_actionLicense_triggered()
 {
     QString txt = QLatin1String("<h2>") + QLatin1String(PRODUCT_NAME_LONG) + QLatin1String("</h2>");
+    txt += tr("<p><b>OpenConnect+ GUI fork</b><br>Based on OpenConnect GUI 1.6.2. The upstream GUI code and this derivative are distributed under GNU GPL version 2 or, at your option, any later version, as stated by the applicable source-file notices. The GPLv2 license text is included with this application.</p>");
+    txt += tr("<p><b>OpenConnect VPN engine</b><br>OpenConnect ") + QLatin1String(openconnect_get_version()) + tr(" is a separate component distributed under GNU LGPL version 2.1. Its license and notices are provided with the third-party materials.</p>");
+    txt += tr("<p><b>Other bundled components</b><br>Qt ") + QLatin1String(QT_VERSION_STR) + tr(", GnuTLS, spdlog and the other bundled runtime libraries are separate components. Each remains under its own applicable license; this application does not place all bundled components under the GUI's GPL license.</p>");
+    txt += tr("<p><b>Warranty</b><br>This software is provided without warranty, to the extent permitted by the applicable licenses.</p>");
+    txt += tr("<p>Original upstream copyright notices are retained in the source. Third-party license texts and the bundled runtime inventory are available separately.</p>");
 
-    txt += tr("<br><br>Based on");
-    txt += tr("<br>- <a href=\"https://www.infradead.org/openconnect\">OpenConnect</a> ") + QLatin1String(openconnect_get_version());
-    txt += tr("<br>- <a href=\"https://www.gnutls.org\">GnuTLS</a> v") + QLatin1String(gnutls_check_version(nullptr));
-    txt += tr("<br>- <a href=\"https://github.com/gabime/spdlog\">spdlog</a> v%1.%2.%3").arg(QString::number(SPDLOG_VER_MAJOR)).arg(QString::number(SPDLOG_VER_MINOR)).arg(QString::number(SPDLOG_VER_PATCH));
-    txt += tr("<br>- <a href=\"https://www.qt.io\">Qt</a> v%1").arg(QT_VERSION_STR);
-
-    txt += tr("<br><br>%1<br>").arg(PRODUCT_NAME_COPYRIGHT_FULL);
-    txt += tr("<br><i>%1</i> comes with ABSOLUTELY NO WARRANTY. This is free software, "
-              "and you are welcome to redistribute it under the conditions "
-              "of the GNU General Public License version 2.<br>")
-               .arg(APP_NAME);
-
-    QMessageBox::information(this, QLatin1String("License"), txt);
+    QMessageBox msg(this);
+    msg.setWindowTitle(tr("License information"));
+    msg.setTextFormat(Qt::RichText);
+    msg.setText(txt);
+    auto *noticesButton = msg.addButton(tr("Third-party notices"), QMessageBox::ActionRole);
+    msg.addButton(QMessageBox::Close);
+    msg.exec();
+    if (msg.clickedButton() == noticesButton) {
+        const QString noticesPath = QCoreApplication::applicationDirPath() + QLatin1String("/THIRD-PARTY-NOTICES.txt");
+        QDesktopServices::openUrl(QUrl::fromLocalFile(noticesPath));
+    }
 }
-
 void MainWindow::on_actionWebSite_triggered()
 {
     QDesktopServices::openUrl(QUrl(CMAKE_PROJECT_HOMEPAGE_URL));
