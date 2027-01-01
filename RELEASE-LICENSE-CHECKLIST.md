@@ -80,9 +80,10 @@ Verified Wintun 0.14.1 provenance for the prepared artifacts:
 - [x] Verify the exact Wintun DLL shipped in the prepared artifacts is the
       official, unmodified binary covered by its separate license, and that
       OpenConnect uses the permitted API.
-- [ ] Verify the final installer and portable archive contain the complete
-      notice/license set and provide the exact corresponding-source bundle
-      alongside them.
+- [x] Verified the installer and portable packages both contain the
+      complete 111-file THIRD-PARTY-LICENSES tree and identical LICENSE.txt,
+      FORK-NOTICE.md and THIRD-PARTY-NOTICES.txt content. The corresponding-
+      source bundle is published alongside these package builds.
 - [ ] Complete a final artifact-specific review of GPL, LGPL, Qt and all
       third-party license obligations before describing the binary release
       as cleared for distribution.
