@@ -1,3 +1,7 @@
+<p align="center"><img src="README-assets/openconnect-plus-icon.png" width="128" alt="OpenConnect+ application icon"></p>
+
+<p align="center"><a href="README.fa.md"><img src="https://img.shields.io/badge/%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-Persian_Documentation-2f6f8f?style=for-the-badge" alt="Persian documentation"></a></p>
+
 [Reading 221 lines from start (total: 221 lines, 0 remaining)]
 
 # OpenConnect+
@@ -218,8 +222,4 @@ OpenConnect+ بدون تلاش پروژه‌های پایه و مشارکت‌ک
 
 برای هر انتشار باینری باید سورس و اسکریپت‌های ساخت دقیق تمام کتابخانه‌های LGPL همراه، و سازوکار لازم برای جایگزینی/پیوند مجدد کتابخانه‌های Qt بررسی و فراهم شود. همچنین فایل آمادهٔ Wintun مجوز باینری جداگانه و محدودکننده‌ای دارد و به معنای متن‌باز مورد تأیید OSI نیست؛ برای معرفی کل بسته به‌عنوان کاملاً متن‌باز باید راهکار دیگری برای Wintun انتخاب شود. انتشار عمومی مخزن سورس به‌تنهایی به معنی تأیید رعایت تمام تعهدات توزیع فایل‌های اجرایی نیست.
 
-## مشارکت و گزارش ایراد
-
-برای گزارش خطا و پیشنهاد قابلیت جدید از [بخش Issues در GitHub](https://github.com/ojooubeh/openconnect-plus/issues) استفاده کنید. در گزارش، نسخهٔ OpenConnect+، نسخهٔ ویندوز، نوع پروتکل/سرور VPN در صورت امکان و گزارش‌های پاک‌سازی‌شده را درج کنید. هرگز گذرواژه، کلید خصوصی، توکن احراز هویت یا تنظیمات حساس VPN را منتشر نکنید.
-
-[executed on device: Evenfall (7c4b5a15-9b45-4f06-81c2-48ee3e2ee67d)]
+#
