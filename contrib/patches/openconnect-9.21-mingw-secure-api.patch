@@ -10,8 +10,7 @@ diff --git a/compat.c b/compat.c
  #ifndef HAVE_GETENV_S_DECL
  errno_t getenv_s(
  	size_t     *ret_required_buf_size,
-@@ -35,8 +35,8 @@
- diff --git a/configure.ac b/configure.ac
+diff --git a/configure.ac b/configure.ac
 --- a/configure.ac
 +++ b/configure.ac
 @@ -111,2 +111,2 @@
