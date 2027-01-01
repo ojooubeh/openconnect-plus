@@ -60,10 +60,11 @@ has been verified against the exact release artifacts.
       those tests. The current 9.27.0 source tag is pinned in the build
       manifest; do not ship a driver binary until its matching signed package
       and source archive are verified.
-- [ ] Confirm the exact vpnc-script.js revision and its GPL-2.0-or-later
-      notices remain present in the distributed source and binary package.
-- [ ] Verify the final installer and any portable archive both contain the
-      complete notice/license set and provide the required source access.
+- [x] Include the exact vpnc-scripts source commit and its GPL-2.0-or-later
+      notices in the corresponding-source bundle and project source tree.
+- [ ] Verify the final installer and portable archive contain the complete
+      notice/license set, then publish the corresponding-source bundle beside
+      them so users can obtain the exact source.
 - [ ] Have the final distribution model reviewed for compliance with GPL,
       LGPL and Qt's applicable licensing/relinking requirements.
 
