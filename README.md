@@ -7,7 +7,7 @@
 <p align="center"><strong>A Windows desktop client for SSL VPN connections</strong></p>
 
 <p align="center">
-  <a href="README.fa.md"><img src="https://img.shields.io/badge/فارسی-راهنمای_فارسی-2f6f8f?style=for-the-badge" alt="راهنمای فارسی"></a>
+  <a href="README.fa.md"><img src="https://img.shields.io/badge/%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C_%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-2f6f8f?style=for-the-badge" alt="راهنمای فارسی"></a>
   <a href="https://github.com/ojooubeh/openconnect-plus/releases"><img src="https://img.shields.io/badge/version-1.0.0-536878?style=for-the-badge" alt="Version 1.0.0"></a>
   <a href="https://github.com/ojooubeh/openconnect-plus/releases"><img src="https://img.shields.io/badge/platform-Windows%20x64-536878?style=for-the-badge" alt="Windows x64"></a>
   <a href="LICENSE.txt"><img src="https://img.shields.io/badge/source%20license-GPL--2.0--or--later-536878?style=for-the-badge" alt="GPL-2.0-or-later"></a>
@@ -17,7 +17,7 @@
 
 ## Contents
 
-- [Project overview](#openconnect)
+- [Overview](#overview)
 - [Project status](#project-status)
 - [Features](#features)
 - [Downloads](#downloads)
@@ -26,7 +26,7 @@
 - [Licensing](#licensing-and-third-party-components)
 - [Contributing](#contributing-and-reporting-issues)
 
-# OpenConnect+
+## Overview
 
 **OpenConnect+** is a Windows-focused, community-maintained fork of **[OpenConnect GUI](https://gitlab.com/openconnect/openconnect-gui)**. It uses the upstream GUI **1.6.2** source baseline and the **OpenConnect 9.21** VPN engine.
 
