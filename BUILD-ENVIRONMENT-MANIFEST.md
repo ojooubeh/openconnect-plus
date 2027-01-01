@@ -51,8 +51,8 @@ MSYS2 package recipes used for the installed package versions are:
 
 | Component | MSYS2 package | Package recipe revision | Source archive SHA-256 |
 |:--|:--|:--|:--|
-| Qt Base | `mingw-w64-ucrt-x86_64-qt6-base 6.12.1-3` | [MSYS2/MINGW-packages @ a18513af](https://github.com/msys2/MINGW-packages/tree/157876f0515dd5e3fb037e8e665b8cc2b770c138/mingw-w64-qt6-base) | `cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53` |
-| Qt SCXML / StateMachine | `mingw-w64-ucrt-x86_64-qt6-scxml 6.12.1-1` | [MSYS2/MINGW-packages @ b5d37cf](https://github.com/msys2/MINGW-packages/tree/157876f0515dd5e3fb037e8e665b8cc2b770c138/mingw-w64-qt6-scxml) | `d86c009901920732e7e579b2bf50e6d6b9e9b64c6f70b75e494eb68b98fd95d5` |
+| Qt Base | `mingw-w64-ucrt-x86_64-qt6-base 6.12.1-3` | [MSYS2/MINGW-packages @ 157876f](https://github.com/msys2/MINGW-packages/tree/157876f0515dd5e3fb037e8e665b8cc2b770c138/mingw-w64-qt6-base) | `cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53` |
+| Qt SCXML / StateMachine | `mingw-w64-ucrt-x86_64-qt6-scxml 6.12.1-1` | [MSYS2/MINGW-packages @ 157876f](https://github.com/msys2/MINGW-packages/tree/157876f0515dd5e3fb037e8e665b8cc2b770c138/mingw-w64-qt6-scxml) | `d86c009901920732e7e579b2bf50e6d6b9e9b64c6f70b75e494eb68b98fd95d5` |
 
 Official source archives:
 
