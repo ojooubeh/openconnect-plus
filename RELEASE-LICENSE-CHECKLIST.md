@@ -33,16 +33,19 @@ the source packages for independent verification.
 
 - [x] Confirmed the executable imports Qt as separate DLLs, including
       Qt6Core, Qt6Gui, Qt6Network, Qt6Widgets and Qt6StateMachine.
-- [x] Built a modified Qt 6.12.1 QtCore DLL from the corresponding source using
-      the MSYS2 UCRT64 toolchain. The test build added a harmless exported
-      marker without changing the existing Qt API or reported Qt version.
-- [x] Verified the marker in the object file and the Qt6Core DLL export table.
-- [x] Replaced Qt6Core.dll in a clean temporary Installer installation and in
-      a clean Portable extraction. In both cases OpenConnect+ remained running
-      and the process module list confirmed the replacement DLL was loaded
-      from the application directory.
-- [x] Confirmed the installer does not apply a code-signature or integrity
-      check that prevents replacing the Qt DLLs.
+- [x] Built a modified Qt 6.12.1 QtCore DLL from the corresponding source
+      using the MSYS2 UCRT64 toolchain. The test changed the qVersion() return
+      string to `6.12.1-ocplus-relink-test`; the exported API and ABI were
+      unchanged, while the reported version string intentionally carried the
+      test marker.
+- [x] Verified the marker in the compiled object file and the final Qt6Core
+      DLL string table.
+- [x] Replaced Qt6Core.dll in an isolated installed-app copy, a clean Portable
+      extraction and a fresh Installer installation. OpenConnect+ remained
+      running in all three tests, and each process module list confirmed that
+      the exact modified DLL was loaded from its application directory.
+- [x] Confirmed the installer and portable deployment do not prevent replacing
+      the Qt DLL; the fresh temporary installation was successfully removed.
 - [x] Documented the source provenance, build recipes, replacement procedure
       and the scope/limits of the test in docs/LGPL-RELINKING.md.
 
