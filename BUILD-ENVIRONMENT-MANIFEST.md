@@ -51,8 +51,8 @@ MSYS2 package recipes used for the installed package versions are:
 
 | Component | MSYS2 package | Package recipe revision | Source archive SHA-256 |
 |:--|:--|:--|:--|
-| Qt Base | `mingw-w64-ucrt-x86_64-qt6-base 6.12.1-3` | [MSYS2/MINGW-packages @ a18513af](https://github.com/msys2/MINGW-packages/tree/a18513af3d88d8b101c32af88beb7c56cb555741/mingw-w64-qt6-base) | `cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53` |
-| Qt SCXML / StateMachine | `mingw-w64-ucrt-x86_64-qt6-scxml 6.12.1-1` | [MSYS2/MINGW-packages @ b5d37cf](https://github.com/msys2/MINGW-packages/tree/b5d37cf5cd29a20007047ce305b9e67582309c50/mingw-w64-qt6-scxml) | `d86c009901920732e7e579b2bf50e6d6b9e9b64c6f70b75e494eb68b98fd95d5` |
+| Qt Base | `mingw-w64-ucrt-x86_64-qt6-base 6.12.1-3` | [MSYS2/MINGW-packages @ a18513af](https://github.com/msys2/MINGW-packages/tree/157876f0515dd5e3fb037e8e665b8cc2b770c138/mingw-w64-qt6-base) | `cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53` |
+| Qt SCXML / StateMachine | `mingw-w64-ucrt-x86_64-qt6-scxml 6.12.1-1` | [MSYS2/MINGW-packages @ b5d37cf](https://github.com/msys2/MINGW-packages/tree/157876f0515dd5e3fb037e8e665b8cc2b770c138/mingw-w64-qt6-scxml) | `d86c009901920732e7e579b2bf50e6d6b9e9b64c6f70b75e494eb68b98fd95d5` |
 
 Official source archives:
 
@@ -60,9 +60,24 @@ Official source archives:
 - [qtscxml-everywhere-src-6.12.1.tar.xz](https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtscxml-everywhere-src-6.12.1.tar.xz)
 
 The pinned Qt Base recipe includes the exact MSYS2 patch set and build flags.
-The SCXML recipe has no additional source patches. These source links and
-recipes identify the corresponding source; the source archives are not
-vendored in this repository.
+The SCXML recipe has no additional source patches. Both source packages were
+generated with `makepkg-mingw --allsource` from these pinned recipes; the
+archives contain the corresponding upstream source, PKGBUILD, .SRCINFO and
+patches. The source packages are staged locally for the eventual release
+asset `OpenConnect-Plus-Qt-Corresponding-Source-v1.0.0.zip`:
+
+| Source package | Size (bytes) | SHA-256 |
+|:--|--:|:--|
+| `mingw-w64-qt6-base-6.12.1-3.src.tar.zst` | 51,522,884 | `4a24e0a497f0c7a269eee9174c7b8c2ae2bc75db9bd5e48548f0e4d44ae6ec38` |
+| `mingw-w64-qt6-scxml-6.12.1-1.src.tar.zst` | 554,067 | `957ac6a0fcaa4f539625e5dc9a50afbb967bb78b9abdeea56aa68d8940459215` |
+
+Combined ZIP size: 52,087,292 bytes.
+Combined ZIP SHA-256:
+`e6f6b97c08b84d89bbc41331e9f4299a9601d51fdb3ff0330538ee84b58ba009`.
+
+The ZIP is currently staged on the build machine; it has not been uploaded to
+GitHub because the complete third-party source set and Wintun decision remain
+open.
 
 ## Other pinned source inputs
 
