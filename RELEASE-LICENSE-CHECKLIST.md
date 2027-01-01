@@ -24,6 +24,8 @@ the aggregate binary must not be described as wholly OSI-approved open source.
 - [x] Attached aggregate SHA-256 and SHA-512 checksum sidecars.
 - [x] Inspected the corresponding-source ZIP for profile/configuration files
       and likely personal connection data; none were found in that inspection.
+- [x] Inspected Installer and Portable staging trees for profile/configuration
+      paths; only the expected Qt deployment configuration file was found.
 
 PKGBUILD source SHA-256 checks passed. OpenPGP signature verification was
 skipped where signing keys were unavailable; signature files are retained in
