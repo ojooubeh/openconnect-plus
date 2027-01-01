@@ -39,7 +39,7 @@ OpenConnect+ keeps the upstream project's purpose—a straightforward graphical 
 - Fork version: **1.0.0**
 - Upstream GUI baseline: **OpenConnect GUI 1.6.2**
 - VPN engine: **OpenConnect 9.21**
-- Target platform: **Windows x64 (MSYS2/MinGW-w64 build)**
+- Target platform: **Windows x64 (MSYS2/UCRT64 build)**
 - Application executable: `openconnect-plus.exe`
 - Default installation directory: `C:\\Program Files\\OpenConnect-Plus`
 
@@ -82,10 +82,10 @@ OpenConnect+ is a fork, not a replacement VPN protocol implementation. It retain
 
 ## Build from source (Windows)
 
-The supported build path uses **MSYS2 MINGW64**. Do not run the following commands in the plain MSYS shell.
+The supported and release-tested build path uses **MSYS2 UCRT64**. Do not run the following commands in the plain MSYS or MINGW64 shell.
 
 1. Install MSYS2 and update its package database.
-2. Open the **MSYS2 MinGW x64** shell.
+2. Open the **MSYS2 UCRT64** shell.
 3. Clone this repository and enter its root directory.
 4. Build the OpenConnect 9.21 runtime and development archives:
 
