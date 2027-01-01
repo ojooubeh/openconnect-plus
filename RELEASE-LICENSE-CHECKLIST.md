@@ -22,6 +22,10 @@ has been verified against the exact release artifacts.
 - [x] Added the Third-party notices action in the License information dialog.
 - [x] Added license notices and texts to the Windows installer payload.
 - [x] Rebuilt the tagged source and confirmed the application compiles.
+- [x] Aligned the reproducible Windows build path with the actual MSYS2 UCRT64 toolchain and pinned the Qt Solutions source revision.
+- [x] Rebuilt OpenConnect 9.21 from its exact upstream tag with the documented MinGW-w64 secure-CRT compatibility patch; the UCRT64 dependency and GUI build scripts completed successfully.
+- [x] Ran an isolated installer install/launch/uninstall smoke test and a separate portable ZIP extract/launch smoke test using the UCRT64 build outputs.
+- [x] Recorded exact UCRT64 package versions, external archive hashes and pinned source revisions in `BUILD-ENVIRONMENT-MANIFEST.md`.
 - [x] Extracted the portable ZIP in an isolated directory and confirmed the
       application launches. This is a smoke test, not a VPN protocol test.
 
