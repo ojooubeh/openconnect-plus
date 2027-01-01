@@ -128,7 +128,7 @@ private:
     QString m_server_gateway;
     QString m_token_string;
     QString m_label;
-    int m_token_type;
+    int m_token_type = -1;
     QString m_protocol_name;
     QByteArray m_server_pin;
     unsigned m_server_pin_algo;

@@ -4,7 +4,7 @@
 #include <QString>
 
 struct VpnProtocol {
-    unsigned index;
+    unsigned index = 0;
     QString name;
     QString prettyName;
     QString description;
