@@ -20,7 +20,9 @@ compliance. Verify every applicable item against the exact release artifacts.
       packages, including LGPL/GPL-covered libraries and GCC runtime.
 - [x] Matched package versions against the UCRT64 package inventory, with
       historical recipes pinned where needed for the installed versions.
-- [x] Included vpnc-scripts, Qt Solutions, spdlog and Wintun source materials.
+- [x] Included vpnc-scripts, Qt Solutions, spdlog and Wintun source materials;
+      the Wintun source archive contains the `wintun.h` permitted-API header,
+      and the separate prebuilt-DLL license and README are retained.
 - [x] Verified all 33 source-package archives with zstd integrity tests and
       verified the aggregate source ZIP structure and SHA-256/SHA-512 hashes.
 - [x] Verified installer install/launch/uninstall and portable extract/launch
