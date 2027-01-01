@@ -152,9 +152,9 @@ Read these files before modifying or redistributing the project:
 - [FORK-NOTICE.md](FORK-NOTICE.md) — fork provenance and changes.
 - [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) — bundled component inventory and upstream pointers.
 - [THIRD-PARTY-LICENSES/](THIRD-PARTY-LICENSES/) — third-party license texts available in this source tree.
-- [RELEASE-LICENSE-CHECKLIST.md](RELEASE-LICENSE-CHECKLIST.md) — outstanding source, relinking, and binary redistribution checks.
+- [RELEASE-LICENSE-CHECKLIST.md](RELEASE-LICENSE-CHECKLIST.md) — recorded source, Qt replacement, Wintun provenance, package, and release validation results.
 
-The exact corresponding source/build materials for all bundled LGPL-covered runtime components and the Qt replacement/relinking mechanism must be verified for each binary release. The official prebuilt Wintun DLL also has a separate restrictive binary license and is not an OSI-approved open-source binary; a distribution advertised as wholly open source needs a different Wintun strategy. A source-only repository publication does not by itself certify a binary package as compliant.
+The v1.0.0 release provides the corresponding-source bundle, build recipes, notices, and checksum files. Qt is dynamically linked; a modified Qt 6.12.1 QtCore DLL was successfully substituted and loaded in isolated installed, Installer, and Portable test copies. The official prebuilt Wintun DLL has a separate binary license and is not an OSI-approved open-source binary, so the complete binary aggregate is not described as wholly OSI-approved open source. See the release checklist and Qt relinking guide for the recorded test scope.
 
 ## Contributing and reporting issues
 
