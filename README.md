@@ -64,18 +64,19 @@ OpenConnect+ is a fork, not a replacement VPN protocol implementation. It retain
 
 <blockquote>
   <strong>Windows x64 · OpenConnect+ 1.0.0</strong><br>
-  Choose the package that suits your installation. Binary assets will become downloadable after the release compliance review is complete and the official GitHub Release is published.
+  The corresponding-source bundle is prepared. Installer and Portable binaries remain withheld until the Qt replacement/relinking test and Wintun licensing decision are complete.
 </blockquote>
 
 | Package | Description | Download |
 |:--|:--|:--:|
 | **Windows Installer** | Guided setup and standard Windows uninstall support. | [<img src="https://img.shields.io/badge/Download-Installer-2f6f8f?style=for-the-badge" alt="Download Installer">](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Setup.exe) |
 | **Portable ZIP** | Extract and run `openconnect-plus.exe`; no installer required. | [<img src="https://img.shields.io/badge/Download-Portable-2f6f8f?style=for-the-badge" alt="Download Portable ZIP">](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Portable.zip) |
+| **Corresponding Source Bundle** | Exact GUI, Qt, OpenConnect and runtime dependency sources, build recipes and patches. | [<img src="https://img.shields.io/badge/Download-Corresponding%20Source-536878?style=for-the-badge" alt="Download corresponding source bundle">](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Corresponding-Source-v1.0.0.zip) |
 | **Source code** | Source snapshot for the current tagged version. | [<img src="https://img.shields.io/badge/Download-Source-536878?style=for-the-badge" alt="Download source">](https://github.com/ojooubeh/openconnect-plus/archive/refs/tags/v1.0.0.zip) |
 
 **Checksums:** SHA-512 checksum files are provided alongside each published binary asset.
 
-> **Release status:** Download links become active when a compliant GitHub Release is published.
+> **Release status:** No official release assets have been published yet. The corresponding-source archive is prepared locally; binary publication is blocked pending the remaining compliance checks.
 
 - [All releases](https://github.com/ojooubeh/openconnect-plus/releases)
 - [Source repository](https://github.com/ojooubeh/openconnect-plus)
