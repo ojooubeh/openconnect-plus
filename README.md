@@ -24,6 +24,7 @@
 - [Build from source](#build-from-source-windows)
 - [Credits](#base-projects-acknowledgements-and-credits)
 - [Licensing](#licensing-and-third-party-components)
+- [Qt LGPL replacement guide](docs/LGPL-RELINKING.md)
 - [Contributing](#contributing-and-reporting-issues)
 
 ## Overview
