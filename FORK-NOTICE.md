@@ -27,7 +27,7 @@ The upstream GUI code is distributed under the GNU General Public License, versi
 
 OpenConnect and all bundled third-party libraries retain their own copyright and license terms. This fork does not claim ownership of upstream code or third-party components. Original notices must remain intact. See `THIRD-PARTY-NOTICES.txt` and `THIRD-PARTY-LICENSES/` for the bundled runtime inventory and available license texts. The top-level GPLv2 text does not relicense the separate components.
 
-AI-assisted development and documentation: ChatGPT (OpenAI) was used as an AI assistant for implementation support, code review, and documentation. The human maintainer retains project ownership and release responsibility.
+AI development collaborator: ChatGPT (OpenAI) contributed as an AI-assisted development collaborator for implementation support, code review, debugging, build/release engineering, and documentation. ChatGPT is an AI tool, not a human author or rights holder. Project direction, final decisions, validation, ownership, and release responsibility remain with the human maintainer.
 
 ## Git history note
 
