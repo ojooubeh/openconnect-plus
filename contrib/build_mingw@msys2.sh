@@ -1,6 +1,6 @@
 #
 # Sample build script & release package preparation for OpenConnect-GUI project
-# with MINGW64 on MSYS2 toolchain
+# with UCRT64 on MSYS2 toolchain
 #
 # It should be used only as illustration how to build application
 # and create an installer package
@@ -16,6 +16,11 @@ TARGET="${TARGET:-package}"
 if [ -n "${SIGN_EXE}" ];then
 EXTRA_BUILD_OPTS="${EXTRA_BUILD_OPTS} -DSIGN_EXE=${SIGN_EXE}"
 fi
+
+case "$MSYSTEM" in
+    UCRT64) MINGW_PACKAGE_PREFIX=mingw-w64-ucrt-x86_64 ;;
+    *) echo "Use the MSYS2 UCRT64 environment for reproducible Windows x64 builds." >&2; exit 1 ;;
+esac
 
 #root directory is the parent of the directory containing the build script
 ROOT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}")/.." >/dev/null 2>&1 && pwd )"
@@ -42,8 +47,7 @@ pacman --needed --noconfirm -S \
 	zip \
 	unzip \
 	coreutils \
-	mingw-w64-x86_64-jq \
-	mingw-w64-x86_64-curl
+	${MINGW_PACKAGE_PREFIX}-curl
 
 if [ -z "$QT6" ];then
     echo "======================================================================="
@@ -51,10 +55,10 @@ if [ -z "$QT6" ];then
     echo "======================================================================="
 
     pacman --needed --noconfirm -S \
-        mingw-w64-x86_64-cmake \
-        mingw-w64-x86_64-nsis \
-        mingw-w64-x86_64-qt6-base \
-        mingw-w64-x86_64-qt6-scxml
+        ${MINGW_PACKAGE_PREFIX}-cmake \
+        ${MINGW_PACKAGE_PREFIX}-nsis \
+        ${MINGW_PACKAGE_PREFIX}-qt6-base \
+        ${MINGW_PACKAGE_PREFIX}-qt6-scxml
 fi
 
 echo "======================================================================="
