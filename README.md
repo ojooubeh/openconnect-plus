@@ -102,6 +102,10 @@ The bundled Wintun 0.14.1 DLL is separately licensed under its official
 prebuilt-binaries license. The complete binary package is not represented as
 wholly OSI-approved open source.
 
+The Windows Installer is not code-signed. Windows may show an unknown-publisher
+or SmartScreen warning; verify its published SHA-256 or SHA-512 checksum before
+running it.
+
 - [All releases](https://github.com/ojooubeh/openconnect-plus/releases)
 - [Source repository](https://github.com/ojooubeh/openconnect-plus)
 - [Report an issue](https://github.com/ojooubeh/openconnect-plus/issues)
