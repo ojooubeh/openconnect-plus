@@ -49,6 +49,8 @@ OpenConnect+ یک فورک از رابط گرافیکی اصلی است، نه �
 > منتشر شده‌اند. بستهٔ کامل سورس متناظر نیز در یک انتشار جداگانه و در هفت
 > قسمت قرار دارد؛ لینک آن در جدول آمده است.
 
+**امضای دیجیتال:** فایل‌های اجرایی ویندوز با گواهی Authenticode امضا نشده‌اند؛ بنابراین ممکن است ویندوز هشدار ناشر ناشناس یا SmartScreen نمایش دهد. پیش از اجرا، هش SHA-256 را با فایل checksum تطبیق دهید.
+
 | بسته | توضیحات | دریافت و هش‌ها |
 |:--|:--|:--|
 | **نسخهٔ نصبی (Installer)** | نصب مرحله‌به‌مرحله و امکان حذف استاندارد از ویندوز. | [دریافت Installer](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Setup.exe) · [SHA-256](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Setup.exe.sha256) · [SHA-512](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Setup.exe.sha512) |
