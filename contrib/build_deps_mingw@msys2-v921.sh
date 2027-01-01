@@ -80,7 +80,7 @@ pacman --needed --noconfirm -S \
     git \
     unzip \
     curl \
-    p7zip \
+    7zip \
     base-devel \
     autotools \
     ${MINGW_PACKAGE_PREFIX}-gcc \
