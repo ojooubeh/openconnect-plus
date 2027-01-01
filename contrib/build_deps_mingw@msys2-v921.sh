@@ -9,9 +9,7 @@
 #
 
 SAVE_PWD=$(pwd)
-BUILD_DIR="${BUILD_DIR:-build-$MINGW_VARIANT-v921}"
-
-case "$MINGW_VARIANT" in
+case "$MSYSTEM" in
     UCRT64)
         export BUILD_ARCH=x86_64
         export MINGW_PREFIX=/ucrt64
@@ -32,6 +30,8 @@ case "$MINGW_VARIANT" in
         ;;
 esac
 
+BUILD_DIR="${BUILD_DIR:-build-${MINGW_VARIANT}-v921}"
+
 export STOKEN_TAG=v0.92
 WINTUN_VERSION=0.14.1
 WINTUN_URL="https://www.wintun.net/builds/wintun-${WINTUN_VERSION}.zip"
@@ -45,7 +45,7 @@ if [ ! -d ${ROOT_DIR}/external ]; then
     exit 1
 fi
 
-echo "Starting under $MINGW_VARIANT build environment ($ROOT_DIR)..."
+echo "Starting under $MSYSTEM build environment ($ROOT_DIR)..."
 
 if [ "$1" == "--head" ]; then
     export OC_TAG=master
