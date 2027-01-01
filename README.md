@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="README-assets/openconnect-plus-icon.png" width="176" alt="OpenConnect+ application icon">
+  <img src="https://raw.githubusercontent.com/ojooubeh/openconnect-plus/main/README-assets/openconnect-plus-icon.png" width="256" alt="OpenConnect+ custom application icon">
 </p>
 
 <h1 align="center">OpenConnect+</h1>
@@ -49,19 +49,11 @@ Prebuilt binary publication is intentionally gated on completing the correspondi
 
 ## Features
 
-### Fork-specific features and changes
+### Features added by OpenConnect+
 
-- **Forced client-side PFS request:** the application enables PFS in the OpenConnect engine for each GUI-created VPN session; it is not a per-profile toggle.
-- **Profile backup and restore:** export and restore selected VPN profiles using AES-256-GCM authenticated encryption and PBKDF2-HMAC-SHA256 (600,000 iterations). A passphrase of at least 8 characters is required. Restore supports duplicate-profile handling.
-- **Independent product identity:** OpenConnect+ application name, executable, icon, About attribution, release endpoints, and Windows installation namespace.
-- **Updated application icon:** a redesigned lock-based application icon with a contrasting outline for improved visibility on light and dark backgrounds. Existing connection-state icons are retained.
-- **Appearance modes:** System, Light, and Dark.
-- **Authentication dialog improvements:** customized authentication prompts and a Remember Password option.
-- **Profile data preservation:** profile group names are stored and restored independently of batch/password-storage settings.
-- **Safer dialog handling:** confirmation dialogs only accept an explicit affirmative action; closing or pressing Escape is not treated as acceptance.
-- **Temporary-file error handling:** certificate/key operations now report temporary-file creation/open failures instead of continuing with an invalid file.
-- **Update and release integration:** update checks and support links point to the OpenConnect+ GitHub repository.
-- **Windows packaging adjustments:** independent install paths and product naming, NSIS installer, and an extractable ZIP package.
+- **Always-on client-side PFS request:** OpenConnect+ enables the PFS request in the OpenConnect engine for every VPN session created through the GUI. It is a global behavior, not a per-profile switch.
+- **Encrypted profile backup and restore:** export and restore selected VPN profiles using AES-256-GCM authenticated encryption and PBKDF2-HMAC-SHA256 with 600,000 iterations. A passphrase of at least 8 characters is required; restore includes duplicate-profile handling.
+- **Appearance modes:** choose System, Light, or Dark appearance.
 
 ### Upstream functionality retained
 
