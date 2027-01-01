@@ -11,7 +11,7 @@ ExternalProject_Add(qt-solutions-${qt-solutions-TAG}
     
     GIT_REPOSITORY https://code.qt.io/qt-solutions/qt-solutions.git
     GIT_TAG ${qt-solutions-TAG}
-    GIT_SHALLOW 1
+    GIT_SHALLOW 0
     
     BUILD_IN_SOURCE 1
         
