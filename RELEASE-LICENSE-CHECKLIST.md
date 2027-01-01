@@ -57,7 +57,9 @@ has been verified against the exact release artifacts.
       exception. Verify the signed driver package, adapter provisioning,
       installation/uninstallation, and real VPN connectivity before switching.
       Do not remove Wintun from release builds until the replacement passes
-      those tests.
+      those tests. The current 9.27.0 source tag is pinned in the build
+      manifest; do not ship a driver binary until its matching signed package
+      and source archive are verified.
 - [ ] Confirm the exact vpnc-script.js revision and its GPL-2.0-or-later
       notices remain present in the distributed source and binary package.
 - [ ] Verify the final installer and any portable archive both contain the
