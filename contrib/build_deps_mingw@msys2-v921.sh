@@ -1,6 +1,6 @@
 #
 # Sample script to checkout & build 'openconnect' project
-# with MINGW64 on MSYS2 toolchain
+# with UCRT64 (recommended) or MINGW64 on MSYS2 toolchain
 #
 # It should be used only as illustration how to build application
 # and create an installer package
@@ -9,20 +9,28 @@
 #
 
 SAVE_PWD=$(pwd)
-BUILD_DIR="${BUILD_DIR:-build-$MSYSTEM-v921}"
+BUILD_DIR="${BUILD_DIR:-build-$MINGW_VARIANT-v921}"
 
-if [ "$MSYSTEM" == "MINGW64" ]; then
-    export BUILD_ARCH=x86_64
-    export MINGW_PREFIX=/mingw64
-    WINTUN_ARCH=amd64
-elif [ "$MSYSTEM" == "MINGW32" ]; then
-    export BUILD_ARCH=i686
-    export MINGW_PREFIX=/mingw32
-    WINTUN_ARCH=x86
-else
-    echo "Unknown MSYS2 build environment..."
-    exit -1
-fi
+case "$MINGW_VARIANT" in
+    UCRT64)
+        export BUILD_ARCH=x86_64
+        export MINGW_PREFIX=/ucrt64
+        MINGW_PACKAGE_PREFIX=mingw-w64-ucrt-x86_64
+        MINGW_VARIANT=ucrt64
+        WINTUN_ARCH=amd64
+        ;;
+    MINGW64)
+        export BUILD_ARCH=x86_64
+        export MINGW_PREFIX=/mingw64
+        MINGW_PACKAGE_PREFIX=mingw-w64-x86_64
+        MINGW_VARIANT=mingw64
+        WINTUN_ARCH=amd64
+        ;;
+    *)
+        echo "Use the MSYS2 UCRT64 or MINGW64 environment (Windows x64 only)." >&2
+        exit 1
+        ;;
+esac
 
 export STOKEN_TAG=v0.92
 WINTUN_VERSION=0.14.1
@@ -37,7 +45,7 @@ if [ ! -d ${ROOT_DIR}/external ]; then
     exit 1
 fi
 
-echo "Starting under $MSYSTEM build environment ($ROOT_DIR)..."
+echo "Starting under $MINGW_VARIANT build environment ($ROOT_DIR)..."
 
 if [ "$1" == "--head" ]; then
     export OC_TAG=master
@@ -75,18 +83,18 @@ pacman --needed --noconfirm -S \
     p7zip \
     base-devel \
     autotools \
-    mingw-w64-${BUILD_ARCH}-gcc \
-    mingw-w64-${BUILD_ARCH}-make \
-    mingw-w64-${BUILD_ARCH}-gnutls \
-    mingw-w64-${BUILD_ARCH}-libidn2 \
-    mingw-w64-${BUILD_ARCH}-libunistring \
-    mingw-w64-${BUILD_ARCH}-nettle \
-    mingw-w64-${BUILD_ARCH}-gmp \
-    mingw-w64-${BUILD_ARCH}-p11-kit \
-    mingw-w64-${BUILD_ARCH}-zlib \
-    mingw-w64-${BUILD_ARCH}-libxml2 \
-    mingw-w64-${BUILD_ARCH}-zlib \
-    mingw-w64-${BUILD_ARCH}-lz4
+    ${MINGW_PACKAGE_PREFIX}-gcc \
+    ${MINGW_PACKAGE_PREFIX}-make \
+    ${MINGW_PACKAGE_PREFIX}-gnutls \
+    ${MINGW_PACKAGE_PREFIX}-libidn2 \
+    ${MINGW_PACKAGE_PREFIX}-libunistring \
+    ${MINGW_PACKAGE_PREFIX}-nettle \
+    ${MINGW_PACKAGE_PREFIX}-gmp \
+    ${MINGW_PACKAGE_PREFIX}-p11-kit \
+    ${MINGW_PACKAGE_PREFIX}-zlib \
+    ${MINGW_PACKAGE_PREFIX}-libxml2 \
+    ${MINGW_PACKAGE_PREFIX}-zlib \
+    ${MINGW_PACKAGE_PREFIX}-lz4
 
 # Download the pinned, signed Wintun release when it is not already cached.
 # Verify the archive against the SHA-256 published by wintun.net before use.
@@ -123,7 +131,7 @@ git reset --hard ${OC_TAG}
 
 set -e
 echo "hash:"
-git rev-parse --short HEAD | tee ../openconnect-${OC_TAG}_$MSYSTEM.hash
+git rev-parse --short HEAD | tee ../openconnect-${OC_TAG}_$MINGW_VARIANT.hash
 
 # For openconnect we need wintun locally to avoid downloading
 # which is unreliable.
@@ -166,19 +174,18 @@ cp ${MINGW_PREFIX}/bin/libffi-8.dll .
 cp ${MINGW_PREFIX}/bin/libgcc_*-1.dll .
 cp ${MINGW_PREFIX}/bin/libgmp-10.dll .
 cp ${MINGW_PREFIX}/bin/libgnutls-30.dll .
-cp ${MINGW_PREFIX}/bin/libhogweed-6.dll .
+cp ${MINGW_PREFIX}/bin/libhogweed-7.dll .
 cp ${MINGW_PREFIX}/bin/libintl-8.dll .
-cp ${MINGW_PREFIX}/bin/libnettle-8.dll .
+cp ${MINGW_PREFIX}/bin/libnettle-9.dll .
 cp ${MINGW_PREFIX}/bin/libp11-kit-0.dll .
 cp ${MINGW_PREFIX}/bin/libtasn1-6.dll .
 cp ${MINGW_PREFIX}/bin/libwinpthread-1.dll .
-cp ${MINGW_PREFIX}/bin/libxml2-2.dll .
+cp ${MINGW_PREFIX}/bin/libxml2-16.dll .
 cp ${MINGW_PREFIX}/bin/zlib1.dll .
 cp ${MINGW_PREFIX}/bin/liblz4.dll .
 cp ${MINGW_PREFIX}/bin/libiconv-2.dll .
 cp ${MINGW_PREFIX}/bin/libunistring-5.dll .
 cp ${MINGW_PREFIX}/bin/libidn2-0.dll .
-cp ${MINGW_PREFIX}/bin/liblzma-5.dll .
 cp ${MINGW_PREFIX}/bin/libbrotlicommon.dll .
 cp ${MINGW_PREFIX}/bin/libbrotlidec.dll .
 cp ${MINGW_PREFIX}/bin/libzstd.dll .
@@ -244,10 +251,10 @@ cd ../../
 export MINGW_PREFIX=
 
 cd pkg/nsis
-7za a -tzip -mx=9 -sdel ../../openconnect-${OC_TAG}_$MSYSTEM.zip *
+7za a -tzip -mx=9 -sdel ../../openconnect-${OC_TAG}_$MINGW_VARIANT.zip *
 cd ../
 rmdir -v nsis
-7za a -tzip -mx=9 -sdel ../openconnect-devel-${OC_TAG}_$MSYSTEM.zip *
+7za a -tzip -mx=9 -sdel ../openconnect-devel-${OC_TAG}_$MINGW_VARIANT.zip *
 cd ../
 
 set +e
@@ -268,27 +275,27 @@ fi
 set -e
 
 echo "List of system-wide used packages versions:" \
-    > openconnect-${OC_TAG}_$MSYSTEM.txt
+    > openconnect-${OC_TAG}_$MINGW_VARIANT.txt
 echo "openconnect-${OC_TAG}" \
-    >> openconnect-${OC_TAG}_$MSYSTEM.txt
+    >> openconnect-${OC_TAG}_$MINGW_VARIANT.txt
 echo "stoken-${STOKEN_TAG}" \
-    >> openconnect-${OC_TAG}_$MSYSTEM.txt
+    >> openconnect-${OC_TAG}_$MINGW_VARIANT.txt
 pacman -Q \
-    mingw-w64-${BUILD_ARCH}-gnutls \
-    mingw-w64-${BUILD_ARCH}-libidn2 \
-    mingw-w64-${BUILD_ARCH}-libunistring \
-    mingw-w64-${BUILD_ARCH}-nettle \
-    mingw-w64-${BUILD_ARCH}-gmp \
-    mingw-w64-${BUILD_ARCH}-p11-kit \
-    mingw-w64-${BUILD_ARCH}-libxml2 \
-    mingw-w64-${BUILD_ARCH}-zlib \
-    mingw-w64-${BUILD_ARCH}-lz4 \
-    >> openconnect-${OC_TAG}_$MSYSTEM.txt
+    ${MINGW_PACKAGE_PREFIX}-gnutls \
+    ${MINGW_PACKAGE_PREFIX}-libidn2 \
+    ${MINGW_PACKAGE_PREFIX}-libunistring \
+    ${MINGW_PACKAGE_PREFIX}-nettle \
+    ${MINGW_PACKAGE_PREFIX}-gmp \
+    ${MINGW_PACKAGE_PREFIX}-p11-kit \
+    ${MINGW_PACKAGE_PREFIX}-libxml2 \
+    ${MINGW_PACKAGE_PREFIX}-zlib \
+    ${MINGW_PACKAGE_PREFIX}-lz4 \
+    >> openconnect-${OC_TAG}_$MINGW_VARIANT.txt
 
-sha512sum.exe openconnect-${OC_TAG}_$MSYSTEM.zip > openconnect-${OC_TAG}_$MSYSTEM.zip.sha512
-sha512sum.exe openconnect-devel-${OC_TAG}_$MSYSTEM.zip > openconnect-devel-${OC_TAG}_$MSYSTEM.zip.sha512
+sha512sum.exe openconnect-${OC_TAG}_$MINGW_VARIANT.zip > openconnect-${OC_TAG}_$MINGW_VARIANT.zip.sha512
+sha512sum.exe openconnect-devel-${OC_TAG}_$MINGW_VARIANT.zip > openconnect-devel-${OC_TAG}_$MINGW_VARIANT.zip.sha512
 
-mv -vu openconnect-*.zip openconnect-*.txt openconnect-*.zip.sha512 openconnect-${OC_TAG}_$MSYSTEM.hash ${ROOT_DIR}/external
+mv -vu openconnect-*.zip openconnect-*.txt openconnect-*.zip.sha512 openconnect-${OC_TAG}_$MINGW_VARIANT.hash ${ROOT_DIR}/external
 
 set +e
 
