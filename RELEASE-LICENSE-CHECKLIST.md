@@ -4,8 +4,12 @@ This checklist is a maintainer aid, not legal advice or a certification of
 compliance. Do not publish a binary release until every applicable item below
 has been verified against the exact release artifacts.
 
-## Completed in the local working tree
+## Completed in the public source release
 
+- [x] Published the exact OpenConnect+ GUI source, including modified files,
+      generated-resource inputs, CMake/NSIS scripts, dependency-build scripts,
+      notices and license inventory. The public source is tagged as
+      `v1.0.0` in https://github.com/ojooubeh/openconnect-plus/tree/v1.0.0.
 - [x] Replaced the inherited About attribution with an OpenConnect+ fork
       attribution; upstream authorship and copyright notices remain intact.
 - [x] Separated the GUI license from the OpenConnect engine and other runtime
@@ -15,14 +19,12 @@ has been verified against the exact release artifacts.
 - [x] Added available license texts under THIRD-PARTY-LICENSES/.
 - [x] Added the Third-party notices action in the License information dialog.
 - [x] Added license notices and texts to the Windows installer payload.
-- [x] Rebuilt, installed and launched the updated application successfully.
+- [x] Rebuilt the tagged source and confirmed the application compiles.
+- [x] Extracted the portable ZIP in an isolated directory and confirmed the
+      application launches. This is a smoke test, not a VPN protocol test.
 
 ## Must be completed before public binary release
 
-- [ ] Publish the exact corresponding OpenConnect+ GUI source, including all
-      modified files, generated-resource inputs, CMake/NSIS scripts and the
-      scripts used to compile and install the program. A public source link
-      must point to the exact commit/tag used for the binary.
 - [ ] Provide the exact corresponding source and build scripts for the bundled
       OpenConnect 9.21 engine and every LGPL-covered runtime component, or use
       a valid written offer that satisfies the relevant license terms.
