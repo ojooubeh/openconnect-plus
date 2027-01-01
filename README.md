@@ -52,7 +52,7 @@ The project is under active maintenance. Binary releases are published only afte
 
 - **Always-on client-side PFS request:** OpenConnect+ enables the PFS request in the OpenConnect engine for every VPN session created through the GUI. It is a global behavior, not a per-profile switch.
 - **Encrypted profile backup and restore:** export and restore selected VPN profiles using AES-256-GCM authenticated encryption and PBKDF2-HMAC-SHA256 with 600,000 iterations. A passphrase of at least 8 characters is required; restore includes duplicate-profile handling.
-- **Remember Password:** optionally store a server's login password on the device for automatic sign-in on later connections. This is opt-in per server; passwords are not included in profile exports unless the user chooses the relevant backup behavior.
+- **Remember Password:** optionally store a server's login password for automatic sign-in on later connections. On Windows, the saved value is protected with Windows DPAPI and is tied to the current Windows user context.
 - **Appearance modes:** choose System, Light, or Dark appearance.
 - **Release update check:** check the project's GitHub Releases endpoint for a newer published version.
 
