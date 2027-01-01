@@ -31,8 +31,8 @@ The build used these packages:
 Their exact MSYS2 build recipes, source URLs and SHA-256 hashes are recorded
 in [BUILD-ENVIRONMENT-MANIFEST.md](../BUILD-ENVIRONMENT-MANIFEST.md).
 
-- [Qt Base PKGBUILD and patch set at the recorded MSYS2 commit](https://github.com/msys2/MINGW-packages/tree/a18513af3d88d8b101c32af88beb7c56cb555741/mingw-w64-qt6-base)
-- [Qt SCXML PKGBUILD at the recorded MSYS2 commit](https://github.com/msys2/MINGW-packages/tree/b5d37cf5cd29a20007047ce305b9e67582309c50/mingw-w64-qt6-scxml)
+- [Qt Base PKGBUILD and patch set at the recorded MSYS2 commit](https://github.com/msys2/MINGW-packages/tree/157876f0515dd5e3fb037e8e665b8cc2b770c138/mingw-w64-qt6-base)
+- [Qt SCXML PKGBUILD at the recorded MSYS2 commit](https://github.com/msys2/MINGW-packages/tree/157876f0515dd5e3fb037e8e665b8cc2b770c138/mingw-w64-qt6-scxml)
 - [Official Qt Base 6.12.1 source archive](https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtbase-everywhere-src-6.12.1.tar.xz)
 - [Official Qt SCXML 6.12.1 source archive](https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtscxml-everywhere-src-6.12.1.tar.xz)
 
