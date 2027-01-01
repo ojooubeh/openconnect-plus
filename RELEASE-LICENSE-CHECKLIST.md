@@ -89,6 +89,10 @@ Verified Wintun 0.14.1 provenance:
       between Installer and Portable staging.
 - [x] Installer and Portable SHA-256 and SHA-512 sidecars match their current
       artifacts.
+- [x] Inspected the Portable ZIP and a clean installed program directory for
+      profile/backup files and likely personal VPN connection data; no such
+      files or matching content were found. The only config-like file was
+      Qt's runtime `qt.conf`, not a VPN profile.
 - [x] Published the stable `v1.0.0` GitHub release with Installer, Portable ZIP
       and all four checksum sidecars; uploaded asset sizes and SHA-256 digests
       match the local release files.
