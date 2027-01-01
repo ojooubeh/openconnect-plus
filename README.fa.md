@@ -1,6 +1,10 @@
-<p align="center"><img src="README-assets/openconnect-plus-icon.png" width="128" alt="آیکون برنامه OpenConnect+"></p>
+<p align="center"><img src="README-assets/openconnect-plus-icon.png" width="176" alt="آیکون برنامه OpenConnect+"></p>
 
-<p align="center"><a href="README.md"><img src="https://img.shields.io/badge/English-English_Documentation-2f6f8f?style=for-the-badge" alt="English documentation"></a></p>
+<p align="center">
+  <a href="README.md"><img src="https://img.shields.io/badge/English-English_Documentation-2f6f8f?style=for-the-badge" alt="English documentation"></a>
+  <a href="https://github.com/ojooubeh/openconnect-plus/releases"><img src="https://img.shields.io/badge/version-1.0.0-536878?style=for-the-badge" alt="نسخه ۱٫۰٫۰"></a>
+  <a href="https://github.com/ojooubeh/openconnect-plus/releases"><img src="https://img.shields.io/badge/platform-Windows%20x64-536878?style=for-the-badge" alt="ویندوز ۶۴ بیتی"></a>
+</p>
 
 # OpenConnect+ — راهنمای فارسی
 
@@ -45,17 +49,24 @@ OpenConnect+ یک فورک از رابط گرافیکی اصلی است، نه �
 
 ## دریافت نسخه‌ها
 
-پس از تکمیل بررسی‌های مربوط به بازتوزیع باینری، صفحهٔ Releases دو بستهٔ Windows x64 ارائه خواهد کرد:
+<blockquote>
+  <strong>OpenConnect+ 1.0.0 · Windows x64</strong><br>
+  بستهٔ متناسب با شیوهٔ استفاده‌ات را انتخاب کن. لینک فایل‌های اجرایی پس از تکمیل بررسی مجوزها و انتشار نسخهٔ رسمی فعال می‌شوند.
+</blockquote>
 
-۱. **نسخهٔ نصبی (Installer):** نصب و حذف برنامه از طریق راهنمای نصب ویندوز.
+| بسته | توضیحات | دریافت |
+|:--|:--|:--:|
+| **نسخهٔ نصبی (Installer)** | نصب مرحله‌به‌مرحله و امکان حذف استاندارد از ویندوز. | [<img src="https://img.shields.io/badge/دریافت-Installer-2f6f8f?style=for-the-badge" alt="دریافت نسخه نصبی">](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Setup.exe) |
+| **نسخهٔ پرتابل (Portable ZIP)** | استخراج فایل فشرده و اجرای مستقیم `openconnect-plus.exe` بدون نصب. | [<img src="https://img.shields.io/badge/دریافت-Portable-2f6f8f?style=for-the-badge" alt="دریافت نسخه پرتابل">](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Portable.zip) |
+| **کد منبع (Source)** | دریافت آرشیو سورس نسخهٔ برچسب‌گذاری‌شدهٔ فعلی. | [<img src="https://img.shields.io/badge/دریافت-Source-536878?style=for-the-badge" alt="دریافت سورس">](https://github.com/ojooubeh/openconnect-plus/archive/refs/tags/v1.0.0.zip) |
 
-۲. **نسخهٔ پرتابل (Portable ZIP):** استخراج فایل فشرده در یک پوشه و اجرای مستقیم `openconnect-plus.exe`؛ این نسخه برای استفاده بدون نصب طراحی شده است.
+**صحت‌سنجی فایل‌ها:** فایل هش SHA-512 هر بسته در کنار همان فایل در صفحهٔ انتشار قرار خواهد گرفت.
 
-برای هر فایل اجرایی، هش SHA-512 نیز منتشر خواهد شد. تا زمانی که چک‌لیست مجوزها برای فایل‌های دقیق همان انتشار تکمیل نشده باشد، فایل‌های اجرایی محلی را به‌عنوان نسخهٔ عمومی و آمادهٔ توزیع منتشر یا بازتوزیع نکنید.
+> **وضعیت انتشار:** مخزن سورس عمومی است، اما اینستالر و نسخهٔ پرتابل هنوز منتشر نشده‌اند. لینک‌های مستقیم بالا پس از بارگذاری فایل‌های تأییدشده در GitHub Release فعال خواهند شد. جزئیات موارد باقی‌مانده در [چک‌لیست بررسی مجوز انتشار](RELEASE-LICENSE-CHECKLIST.md) آمده است.
 
-- مخزن سورس: https://github.com/ojooubeh/openconnect-plus
-- نسخه‌های انتشار: https://github.com/ojooubeh/openconnect-plus/releases
-- گزارش ایراد و پیشنهادها: https://github.com/ojooubeh/openconnect-plus/issues
+- [مشاهدهٔ تمام نسخه‌های انتشار](https://github.com/ojooubeh/openconnect-plus/releases)
+- [مخزن کد منبع](https://github.com/ojooubeh/openconnect-plus)
+- [گزارش ایراد و پیشنهاد](https://github.com/ojooubeh/openconnect-plus/issues)
 
 ## ساخت از سورس در ویندوز
 
