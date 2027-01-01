@@ -82,12 +82,29 @@ The ZIP is staged locally. It is not a complete corresponding-source package by 
 - MSYS2 package: `mingw-w64-ucrt-x86_64-gnutls 3.8.14-5`
 - Recipe revision: [MSYS2/MINGW-packages @ 157876f](https://github.com/msys2/MINGW-packages/tree/157876f0515dd5e3fb037e8e665b8cc2b770c138/mingw-w64-gnutls)
 - Source package: `mingw-w64-gnutls-3.8.14-5.src.tar.zst`
-- Size: 7,383,374 bytes
-- SHA-256: `adf7a0ddb5b23d4a34bc7c860475c490002afd66a42e57eceb0f1b34bf0edb7e`
+- Size: 7,383,362 bytes
+- SHA-256: `ba4219378553c70c3d9dc9026aa181d69440c4c132595506759a36c196f689ed`
 
 The PKGBUILD source checksums were verified. Its OpenPGP signature check
 was skipped because the signing key was unavailable in the build environment;
 the signature file is included for independent verification.
+
+## Corresponding source package
+
+A complete source/build-input collection for the UCRT64 runtime is prepared as
+`OpenConnect-Plus-Corresponding-Source-v1.0.0.zip`. It contains the project
+source archive, Qt Base/SCXML source and recipes, 33 exact-version MSYS2
+source packages, OpenConnect 9.21 source plus its MinGW patch, vpnc-scripts,
+Qt Solutions, spdlog, and Wintun source plus the separate prebuilt-DLL license.
+Package-level SHA-256 values and upstream source revisions are recorded in
+[docs/SOURCE-PACKAGE-MANIFEST.md](docs/SOURCE-PACKAGE-MANIFEST.md).
+
+The source bundle was integrity-tested locally: all 33 MSYS2 source packages
+passed zstd checks, the aggregate ZIP passed its CRC test, and external
+SHA-256/SHA-512 checksum files were generated. PGP signature verification was
+skipped where the signing key was unavailable; the signature files remain
+inside the source packages for independent verification. The bundle is
+prepared locally and is not yet a published Release asset.
 
 ## Other pinned source inputs
 
