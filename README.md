@@ -62,21 +62,37 @@ OpenConnect+ is a fork, not a replacement VPN protocol implementation. It retain
 
 ## Downloads
 
-<blockquote>
-  <strong>Windows x64 · OpenConnect+ 1.0.0</strong><br>
-  The corresponding-source bundle is prepared. Installer and Portable binaries remain withheld until the Qt replacement/relinking test and Wintun licensing decision are complete.
-</blockquote>
+> **Source-only pre-release · Windows x64 · OpenConnect+ 1.0.0**
+>
+> The corresponding-source archive is published as seven parts on the
+> [GitHub release page](https://github.com/ojooubeh/openconnect-plus/releases/tag/v1.0.0-source).
+> Download all seven `.part01`–`.part07` files into one folder and join them
+> in numeric order using the command below. The installer and portable
+> binaries are not published yet; they remain withheld until the Qt
+> replacement/relinking test and final artifact-specific license review pass.
 
-| Package | Description | Download |
+| Package | Description | Availability |
 |:--|:--|:--:|
-| **Windows Installer** | Guided setup and standard Windows uninstall support. | [<img src="https://img.shields.io/badge/Download-Installer-2f6f8f?style=for-the-badge" alt="Download Installer">](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Setup.exe) |
-| **Portable ZIP** | Extract and run `openconnect-plus.exe`; no installer required. | [<img src="https://img.shields.io/badge/Download-Portable-2f6f8f?style=for-the-badge" alt="Download Portable ZIP">](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Portable.zip) |
-| **Corresponding Source Bundle** | Exact GUI, Qt, OpenConnect and runtime dependency sources, build recipes and patches. | [<img src="https://img.shields.io/badge/Download-Corresponding%20Source-536878?style=for-the-badge" alt="Download corresponding source bundle">](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Corresponding-Source-v1.0.0.zip) |
-| **Source code** | Source snapshot for the current tagged version. | [<img src="https://img.shields.io/badge/Download-Source-536878?style=for-the-badge" alt="Download source">](https://github.com/ojooubeh/openconnect-plus/archive/refs/tags/v1.0.0.zip) |
+| **Windows Installer** | Guided setup and standard Windows uninstall support. | Not published |
+| **Portable ZIP** | Extract and run `openconnect-plus.exe`; no installer required. | Not published |
+| **Corresponding Source Bundle** | Exact GUI, Qt, OpenConnect and runtime dependency sources, build recipes and patches. | [Seven-part source release](https://github.com/ojooubeh/openconnect-plus/releases/tag/v1.0.0-source) |
+| **Source code** | Source snapshot for the tagged version. | [GitHub source archive](https://github.com/ojooubeh/openconnect-plus/archive/refs/tags/v1.0.0.zip) |
 
-**Checksums:** SHA-512 checksum files are provided alongside each published binary asset.
+### Reassemble and verify the corresponding-source archive (Windows)
 
-> **Release status:** No official release assets have been published yet. The corresponding-source archive is prepared locally; binary publication is blocked pending the remaining compliance checks.
+After downloading all seven parts from the release page into the same folder,
+open PowerShell in that folder and run:
+
+```powershell
+cmd /c copy /b OpenConnect-Plus-Corresponding-Source-v1.0.0.zip.part01+OpenConnect-Plus-Corresponding-Source-v1.0.0.zip.part02+OpenConnect-Plus-Corresponding-Source-v1.0.0.zip.part03+OpenConnect-Plus-Corresponding-Source-v1.0.0.zip.part04+OpenConnect-Plus-Corresponding-Source-v1.0.0.zip.part05+OpenConnect-Plus-Corresponding-Source-v1.0.0.zip.part06+OpenConnect-Plus-Corresponding-Source-v1.0.0.zip.part07 OpenConnect-Plus-Corresponding-Source-v1.0.0.zip
+(Get-FileHash .\OpenConnect-Plus-Corresponding-Source-v1.0.0.zip -Algorithm SHA256).Hash
+```
+
+The expected SHA-256 is:
+
+```
+960B657C6854D4EDD3285EB8B60DA23F0461402D11ADA19DB45351020CD5DF57
+```
 
 - [All releases](https://github.com/ojooubeh/openconnect-plus/releases)
 - [Source repository](https://github.com/ojooubeh/openconnect-plus)
