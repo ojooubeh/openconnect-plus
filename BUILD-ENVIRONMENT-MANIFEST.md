@@ -44,6 +44,26 @@ archives were built:
 | zlib | 1.4-4 |
 | lz4 | 1.12.0-1 |
 
+## Qt 6.12.1 corresponding source and MSYS2 build recipes
+
+The bundled Qt DLLs are dynamically linked. The exact source archives and
+MSYS2 package recipes used for the installed package versions are:
+
+| Component | MSYS2 package | Package recipe revision | Source archive SHA-256 |
+|:--|:--|:--|:--|
+| Qt Base | `mingw-w64-ucrt-x86_64-qt6-base 6.12.1-3` | [MSYS2/MINGW-packages @ a18513af](https://github.com/msys2/MINGW-packages/tree/a18513af3d88d8b101c32af88beb7c56cb555741/mingw-w64-qt6-base) | `cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53` |
+| Qt SCXML / StateMachine | `mingw-w64-ucrt-x86_64-qt6-scxml 6.12.1-1` | [MSYS2/MINGW-packages @ b5d37cf](https://github.com/msys2/MINGW-packages/tree/b5d37cf5cd29a20007047ce305b9e67582309c50/mingw-w64-qt6-scxml) | `d86c009901920732e7e579b2bf50e6d6b9e9b64c6f70b75e494eb68b98fd95d5` |
+
+Official source archives:
+
+- [qtbase-everywhere-src-6.12.1.tar.xz](https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtbase-everywhere-src-6.12.1.tar.xz)
+- [qtscxml-everywhere-src-6.12.1.tar.xz](https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtscxml-everywhere-src-6.12.1.tar.xz)
+
+The pinned Qt Base recipe includes the exact MSYS2 patch set and build flags.
+The SCXML recipe has no additional source patches. These source links and
+recipes identify the corresponding source; the source archives are not
+vendored in this repository.
+
 ## Other pinned source inputs
 
 | Component | Exact source |
