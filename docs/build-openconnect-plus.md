@@ -2,10 +2,10 @@
 
 ## Windows build environment
 
-The supported build path for this fork is MSYS2 with the MINGW64 environment. Use the 64-bit MINGW64 shell, not the MSYS shell.
+The supported and release-tested build path for this fork is MSYS2 with the UCRT64 environment. Use the **UCRT64** shell, not the plain MSYS or MINGW64 shell.
 
 1. Install MSYS2 and update its package database.
-2. Open the **MSYS2 MinGW x64** shell.
+2. Open the **MSYS2 UCRT64** shell.
 3. Clone or extract this repository and change to its root directory.
 4. Build the OpenConnect 9.21 runtime and development archives:
 
@@ -23,13 +23,13 @@ The GUI build script defaults to OpenConnect 9.21. The dependency script produce
 
 ## Manual CMake build
 
-After the dependency archives have been generated, configure and build from the MSYS2 MINGW64 shell:
+After the dependency archives have been generated, configure and build from the MSYS2 UCRT64 shell:
 
 ```bash
 cmake -G "MinGW Makefiles" \
   -DCMAKE_BUILD_TYPE=Release \
   -Dopenconnect-TAG=v9.21 \
-  -S . -B build-MINGW64/openconnect-plus
+  -S . -B build-UCRT64/openconnect-plus
 
 cmake --build build-MINGW64/openconnect-plus --config Release --parallel
 cmake --build build-MINGW64/openconnect-plus --config Release --target package
