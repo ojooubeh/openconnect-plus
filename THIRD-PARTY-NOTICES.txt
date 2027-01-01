@@ -40,6 +40,7 @@ Package records:
 Qt source repositories:
 https://code.qt.io/cgit/qt/qtbase.git
 https://code.qt.io/cgit/qt/qtscxml.git
+Exact corresponding Qt source archives and the MSYS2 package recipes used for this build are recorded in `BUILD-ENVIRONMENT-MANIFEST.md`; see also `docs/LGPL-RELINKING.md` for DLL replacement information.
 Qt licensing information:
 https://doc.qt.io/qt-6/licensing.html
 
