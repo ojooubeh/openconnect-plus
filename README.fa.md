@@ -45,18 +45,19 @@ OpenConnect+ یک فورک از رابط گرافیکی اصلی است، نه �
 
 <blockquote>
   <strong>OpenConnect+ 1.0.0 · Windows x64</strong><br>
-  بستهٔ متناسب با شیوهٔ استفاده‌ات را انتخاب کن. لینک فایل‌های اجرایی پس از تکمیل بررسی مجوزها و انتشار نسخهٔ رسمی فعال می‌شوند.
+  بستهٔ سورس متناظر آماده شده است. فایل‌های Installer و Portable تا تکمیل آزمایش جایگزینی/پیوند مجدد Qt و تعیین تکلیف مجوز Wintun منتشر نمی‌شوند.
 </blockquote>
 
 | بسته | توضیحات | دریافت |
 |:--|:--|:--:|
 | **نسخهٔ نصبی (Installer)** | نصب مرحله‌به‌مرحله و امکان حذف استاندارد از ویندوز. | [<img src="https://img.shields.io/badge/دریافت-Installer-2f6f8f?style=for-the-badge" alt="دریافت نسخه نصبی">](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Setup.exe) |
 | **نسخهٔ پرتابل (Portable ZIP)** | استخراج فایل فشرده و اجرای مستقیم `openconnect-plus.exe` بدون نصب. | [<img src="https://img.shields.io/badge/دریافت-Portable-2f6f8f?style=for-the-badge" alt="دریافت نسخه پرتابل">](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Portable.zip) |
+| **بستهٔ سورس متناظر (Corresponding Source)** | سورس دقیق رابط گرافیکی، Qt، OpenConnect، وابستگی‌ها، اسکریپت‌های ساخت و Patchها. | [<img src="https://img.shields.io/badge/دریافت-Corresponding%20Source-536878?style=for-the-badge" alt="دریافت بسته سورس متناظر">](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Corresponding-Source-v1.0.0.zip) |
 | **کد منبع (Source)** | دریافت آرشیو سورس نسخهٔ برچسب‌گذاری‌شدهٔ فعلی. | [<img src="https://img.shields.io/badge/دریافت-Source-536878?style=for-the-badge" alt="دریافت سورس">](https://github.com/ojooubeh/openconnect-plus/archive/refs/tags/v1.0.0.zip) |
 
 **صحت‌سنجی فایل‌ها:** فایل هش SHA-512 در کنار هر بستهٔ اجرایی منتشرشده قرار می‌گیرد.
 
-> **وضعیت انتشار:** لینک‌های دریافت پس از انتشار نسخهٔ رسمی و تأییدشده در GitHub فعال می‌شوند.
+> **وضعیت انتشار:** هنوز هیچ فایل رسمی در بخش Releases منتشر نشده است. بستهٔ سورس متناظر به‌صورت محلی آماده شده، اما انتشار باینری‌ها به بررسی‌های باقی‌ماندهٔ مجوز و جایگزینی کتابخانه‌ها وابسته است.
 
 - [مشاهدهٔ تمام نسخه‌های انتشار](https://github.com/ojooubeh/openconnect-plus/releases)
 - [مخزن کد منبع](https://github.com/ojooubeh/openconnect-plus)
