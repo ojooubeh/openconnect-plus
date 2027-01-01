@@ -14,6 +14,10 @@ OpenConnect+ is a modified derivative of the OpenConnect GUI project.
 - New OpenConnect+ application icon; original connection-state icons remain unchanged.
 - OpenConnect 9.21 integration.
 - PFS is explicitly enabled on each GUI-created VPN session using the OpenConnect API.
+- Optional per-server password retention for automatic sign-in on subsequent connections.
+- Encrypted profile backup and restore with AES-256-GCM and PBKDF2-HMAC-SHA256.
+- System, Light and Dark appearance modes.
+- GitHub Releases update check.
 - Release and update-check URLs are configured for this GitHub fork.
 - Additional Windows packaging and build adjustments.
 
@@ -23,7 +27,7 @@ The upstream GUI code is distributed under the GNU General Public License, versi
 
 OpenConnect and all bundled third-party libraries retain their own copyright and license terms. This fork does not claim ownership of upstream code or third-party components. Original notices must remain intact. See `THIRD-PARTY-NOTICES.txt` and `THIRD-PARTY-LICENSES/` for the bundled runtime inventory and available license texts. The top-level GPLv2 text does not relicense the separate components.
 
-Fork-specific changes were prepared on 2027-01-01.
+AI-assisted development and documentation: ChatGPT (OpenAI) was used as an AI assistant for implementation support, code review, and documentation. The human maintainer retains project ownership and release responsibility.
 
 ## Git history note
 
