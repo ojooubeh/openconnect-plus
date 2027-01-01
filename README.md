@@ -62,33 +62,30 @@ OpenConnect+ is a fork, not a replacement VPN protocol implementation. It retain
 
 ## Downloads
 
-> **Source-only pre-release · Windows x64 · OpenConnect+ 1.0.0**
+> **Stable release · Windows x64 · OpenConnect+ 1.0.0**
 >
-> The corresponding-source archive is published as seven parts on the
-> [GitHub release page](https://github.com/ojooubeh/openconnect-plus/releases/tag/v1.0.0-source).
-> Download all seven `.part01`–`.part07` files into one folder and join them
-> in numeric order using the command below. The installer and portable
-> binaries are not published yet; they remain withheld until the Qt
-> replacement/relinking test and final artifact-specific license review pass.
+> The Windows Installer and Portable ZIP are now published. The corresponding
+> source bundle is available separately as seven verified parts on the
+> [source release page](https://github.com/ojooubeh/openconnect-plus/releases/tag/v1.0.0-source).
 
-| Package | Description | Availability |
-|:--|:--|:--:|
-| **Windows Installer** | Guided setup and standard Windows uninstall support. | Not published |
-| **Portable ZIP** | Extract and run `openconnect-plus.exe`; no installer required. | Not published |
-| **Corresponding Source Bundle** | Exact GUI, Qt, OpenConnect and runtime dependency sources, build recipes and patches. | [Seven-part source release](https://github.com/ojooubeh/openconnect-plus/releases/tag/v1.0.0-source) |
+| Package | Description | Downloads |
+|:--|:--|:--|
+| **Windows Installer** | 28.1 MiB · Guided setup and standard Windows uninstall. | [Installer](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Setup.exe) · [SHA-256](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Setup.exe.sha256) · [SHA-512](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Setup.exe.sha512) |
+| **Portable ZIP** | 39.5 MiB · Extract and run `openconnect-plus.exe`; no installer required. | [Portable](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Portable.zip) · [SHA-256](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Portable.zip.sha256) · [SHA-512](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Portable.zip.sha512) |
+| **Corresponding Source Bundle** | 535.6 MB · Exact GUI, Qt, OpenConnect and runtime dependency sources, recipes and patches. | [Seven-part source release](https://github.com/ojooubeh/openconnect-plus/releases/tag/v1.0.0-source) |
 | **Source code** | Source snapshot for the tagged version. | [GitHub source archive](https://github.com/ojooubeh/openconnect-plus/archive/refs/tags/v1.0.0.zip) |
 
 ### Reassemble and verify the corresponding-source archive (Windows)
 
-After downloading all seven parts from the release page into the same folder,
-open PowerShell in that folder and run:
+After downloading all seven parts from the source release page into the same
+folder, open PowerShell in that folder and run:
 
 ```powershell
 cmd /c copy /b OpenConnect-Plus-Corresponding-Source-v1.0.0.zip.part01+OpenConnect-Plus-Corresponding-Source-v1.0.0.zip.part02+OpenConnect-Plus-Corresponding-Source-v1.0.0.zip.part03+OpenConnect-Plus-Corresponding-Source-v1.0.0.zip.part04+OpenConnect-Plus-Corresponding-Source-v1.0.0.zip.part05+OpenConnect-Plus-Corresponding-Source-v1.0.0.zip.part06+OpenConnect-Plus-Corresponding-Source-v1.0.0.zip.part07 OpenConnect-Plus-Corresponding-Source-v1.0.0.zip
 (Get-FileHash .\OpenConnect-Plus-Corresponding-Source-v1.0.0.zip -Algorithm SHA256).Hash
 ```
 
-The expected SHA-256 is:
+Expected source archive SHA-256:
 
 ```
 960B657C6854D4EDD3285EB8B60DA23F0461402D11ADA19DB45351020CD5DF57
