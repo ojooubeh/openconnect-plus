@@ -69,6 +69,8 @@ OpenConnect+ is a fork, not a replacement VPN protocol implementation. It retain
 > The complete corresponding-source archive is published separately as seven
 > parts; see the source release link below.
 
+**Authenticode signing:** the Windows executables are not digitally signed. Windows may show an unknown-publisher or SmartScreen warning. Verify the SHA-256 checksum before running either package.
+
 | Package | Description | Download and checksums |
 |:--|:--|:--|
 | **Windows Installer** | Guided setup and standard Windows uninstall support. | [Installer](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Setup.exe) · [SHA-256](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Setup.exe.sha256) · [SHA-512](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Setup.exe.sha512) |
