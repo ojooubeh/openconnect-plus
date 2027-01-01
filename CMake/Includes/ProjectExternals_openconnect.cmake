@@ -1,7 +1,9 @@
-﻿if(CMAKE_SIZEOF_VOID_P EQUAL 8)
+﻿if("$ENV{MSYSTEM}" STREQUAL "UCRT64")
+    set(MINGW_VARIANT ucrt64)
+elseif("$ENV{MSYSTEM}" STREQUAL "MINGW64")
     set(MINGW_VARIANT mingw64)
 else()
-    set(MINGW_VARIANT mingw32)
+    message(FATAL_ERROR "OpenConnect+ Windows builds require the MSYS2 UCRT64 or MINGW64 environment.")
 endif()
 
 # --------------------------------------------------------------------------------------------------
