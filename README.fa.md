@@ -43,21 +43,37 @@ OpenConnect+ یک فورک از رابط گرافیکی اصلی است، نه �
 
 ## دریافت نسخه‌ها
 
-<blockquote>
-  <strong>OpenConnect+ 1.0.0 · Windows x64</strong><br>
-  بستهٔ سورس متناظر آماده شده است. فایل‌های Installer و Portable تا تکمیل آزمایش جایگزینی/پیوند مجدد Qt و تعیین تکلیف مجوز Wintun منتشر نمی‌شوند.
-</blockquote>
+> **پیش‌انتشارِ فقط سورس · Windows x64 · OpenConnect+ 1.0.0**
+>
+> بستهٔ سورس متناظر در صفحهٔ [انتشار GitHub](https://github.com/ojooubeh/openconnect-plus/releases/tag/v1.0.0-source)
+> به‌صورت هفت قسمت قرار می‌گیرد. هر هفت فایل `.part01` تا `.part07` را
+> در یک پوشه دانلود کنید و با دستور زیر به‌ترتیب به هم متصل کنید.
+> فایل‌های Installer و Portable هنوز منتشر نشده‌اند؛ انتشار آن‌ها تا
+> موفقیت آزمایش جایگزینی/پیوند مجدد Qt و بررسی نهایی مجوزهای فایل‌های اجرایی
+> متوقف است.
 
-| بسته | توضیحات | دریافت |
+| بسته | توضیحات | وضعیت |
 |:--|:--|:--:|
-| **نسخهٔ نصبی (Installer)** | نصب مرحله‌به‌مرحله و امکان حذف استاندارد از ویندوز. | [<img src="https://img.shields.io/badge/دریافت-Installer-2f6f8f?style=for-the-badge" alt="دریافت نسخه نصبی">](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Setup.exe) |
-| **نسخهٔ پرتابل (Portable ZIP)** | استخراج فایل فشرده و اجرای مستقیم `openconnect-plus.exe` بدون نصب. | [<img src="https://img.shields.io/badge/دریافت-Portable-2f6f8f?style=for-the-badge" alt="دریافت نسخه پرتابل">](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Portable.zip) |
-| **بستهٔ سورس متناظر (Corresponding Source)** | سورس دقیق رابط گرافیکی، Qt، OpenConnect، وابستگی‌ها، اسکریپت‌های ساخت و Patchها. | [<img src="https://img.shields.io/badge/دریافت-Corresponding%20Source-536878?style=for-the-badge" alt="دریافت بسته سورس متناظر">](https://github.com/ojooubeh/openconnect-plus/releases/latest/download/OpenConnect-Plus-Corresponding-Source-v1.0.0.zip) |
-| **کد منبع (Source)** | دریافت آرشیو سورس نسخهٔ برچسب‌گذاری‌شدهٔ فعلی. | [<img src="https://img.shields.io/badge/دریافت-Source-536878?style=for-the-badge" alt="دریافت سورس">](https://github.com/ojooubeh/openconnect-plus/archive/refs/tags/v1.0.0.zip) |
+| **نسخهٔ نصبی (Installer)** | نصب مرحله‌به‌مرحله و امکان حذف استاندارد از ویندوز. | هنوز منتشر نشده |
+| **نسخهٔ پرتابل (Portable ZIP)** | استخراج فایل فشرده و اجرای مستقیم `openconnect-plus.exe` بدون نصب. | هنوز منتشر نشده |
+| **بستهٔ سورس متناظر (Corresponding Source)** | سورس دقیق رابط گرافیکی، Qt، OpenConnect، وابستگی‌ها، اسکریپت‌های ساخت و Patchها. | [دریافت از صفحهٔ انتشار (۷ قسمت)](https://github.com/ojooubeh/openconnect-plus/releases/tag/v1.0.0-source) |
+| **کد منبع (Source)** | دریافت آرشیو سورس نسخهٔ برچسب‌گذاری‌شدهٔ فعلی. | [آرشیو سورس در GitHub](https://github.com/ojooubeh/openconnect-plus/archive/refs/tags/v1.0.0.zip) |
 
-**صحت‌سنجی فایل‌ها:** فایل هش SHA-512 در کنار هر بستهٔ اجرایی منتشرشده قرار می‌گیرد.
+### اتصال دوبارهٔ هفت قسمت و بررسی صحت آرشیو (ویندوز)
 
-> **وضعیت انتشار:** هنوز هیچ فایل رسمی در بخش Releases منتشر نشده است. بستهٔ سورس متناظر به‌صورت محلی آماده شده، اما انتشار باینری‌ها به بررسی‌های باقی‌ماندهٔ مجوز و جایگزینی کتابخانه‌ها وابسته است.
+پس از دانلود هر هفت قسمت از صفحهٔ انتشار در یک پوشه، PowerShell را در همان
+پوشه باز کنید و این دستورات را اجرا کنید:
+
+```powershell
+cmd /c copy /b OpenConnect-Plus-Corresponding-Source-v1.0.0.zip.part01+OpenConnect-Plus-Corresponding-Source-v1.0.0.zip.part02+OpenConnect-Plus-Corresponding-Source-v1.0.0.zip.part03+OpenConnect-Plus-Corresponding-Source-v1.0.0.zip.part04+OpenConnect-Plus-Corresponding-Source-v1.0.0.zip.part05+OpenConnect-Plus-Corresponding-Source-v1.0.0.zip.part06+OpenConnect-Plus-Corresponding-Source-v1.0.0.zip.part07 OpenConnect-Plus-Corresponding-Source-v1.0.0.zip
+(Get-FileHash .\OpenConnect-Plus-Corresponding-Source-v1.0.0.zip -Algorithm SHA256).Hash
+```
+
+هش SHA-256 مورد انتظار:
+
+```
+960B657C6854D4EDD3285EB8B60DA23F0461402D11ADA19DB45351020CD5DF57
+```
 
 - [مشاهدهٔ تمام نسخه‌های انتشار](https://github.com/ojooubeh/openconnect-plus/releases)
 - [مخزن کد منبع](https://github.com/ojooubeh/openconnect-plus)
