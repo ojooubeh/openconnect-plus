@@ -118,7 +118,7 @@ OpenConnect+ would not exist without the work of the upstream projects and their
 
 We also thank every upstream contributor whose work is preserved in this fork, including contributors not individually named here.
 
-**AI-assisted development and documentation:** ChatGPT (OpenAI) was used as an AI development and documentation assistant during implementation, review, and preparation of this fork. All project decisions, integration, testing, and release responsibility remain with the human maintainer.
+**AI development collaborator:** ChatGPT (OpenAI) contributed as an AI-assisted development collaborator for implementation support, code review, debugging, build/release engineering, and documentation. ChatGPT is an AI tool, not a human author or rights holder; project direction, final decisions, validation, ownership, and release responsibility remain with the human maintainer.
 
 ## Licensing and third-party components
 
