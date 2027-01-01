@@ -85,8 +85,13 @@ Verified Wintun 0.14.1 provenance:
 - [x] Both package formats contain the same 111-file THIRD-PARTY-LICENSES tree.
 - [x] LICENSE.txt, FORK-NOTICE.md and THIRD-PARTY-NOTICES.txt are identical
       between Installer and Portable staging.
-- [x] Installer and Portable SHA-512 sidecars match their current artifacts.
-- [x] Source bundle and all checksum files are published on GitHub.
+- [x] Installer and Portable SHA-256 and SHA-512 sidecars match their current
+      artifacts.
+- [x] Published the stable `v1.0.0` GitHub release with Installer, Portable ZIP
+      and all four checksum sidecars; uploaded asset sizes and SHA-256 digests
+      match the local release files.
+- [x] Published the corresponding-source bundle separately as seven verified
+      parts with aggregate SHA-256 and SHA-512 checksum sidecars.
 
 ## Final technical review
 
