@@ -1,3 +1,5 @@
+[Reading 60 lines from start (total: 60 lines, 0 remaining)]
+
 # Release license-compliance checklist
 
 This checklist is a maintainer aid, not legal advice or a certification of
@@ -37,10 +39,14 @@ has been verified against the exact release artifacts.
       libraries in the installed DLL inventory.
 - [ ] Confirm the source package for each transitive runtime library matches
       the exact package version and patch level recorded in the build manifest.
-- [ ] Confirm the Wintun binary license terms against the exact binary
-      distribution used. The accompanying Wintun license/README are included;
-      retain them and do not substitute a source-tree license for the binary
-      license.
+- [ ] Confirm that the exact Wintun prebuilt-DLL license permits the planned
+      distribution. The license restricts modification and conditions
+      redistribution; retain its separate terms and do not infer that the
+      GPLv2 source license applies to the prebuilt DLL.
+- [ ] If the product is advertised as wholly open source, replace the
+      prebuilt Wintun DLL with a suitable open-source alternative or clearly
+      narrow the claim to the OpenConnect+ application source. The official
+      prebuilt DLL is not OSI-approved open-source software.
 - [ ] Confirm the exact vpnc-script.js revision and its GPL-2.0-or-later
       notices remain present in the distributed source and binary package.
 - [ ] Verify the final installer and any portable archive both contain the
@@ -58,3 +64,5 @@ or a valid source-code offer.
 
 Do not describe the installer as fully license-cleared until the release
 blockers above have been closed and verified.
+
+[executed on device: Evenfall (7c4b5a15-9b45-4f06-81c2-48ee3e2ee67d)]

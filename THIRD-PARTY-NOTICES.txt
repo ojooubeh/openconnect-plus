@@ -1,3 +1,5 @@
+[Reading 138 lines from start (total: 138 lines, 0 remaining)]
+
 ﻿OpenConnect+ — THIRD-PARTY NOTICES
 =================================
 
@@ -136,3 +138,5 @@ distribution obligations have already been fulfilled.
 
 License metadata reference (MSYS2):
 https://www.msys2.org/dev/package-licensing/
+
+[executed on device: Evenfall (7c4b5a15-9b45-4f06-81c2-48ee3e2ee67d)]

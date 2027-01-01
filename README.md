@@ -1,3 +1,5 @@
+[Reading 221 lines from start (total: 221 lines, 0 remaining)]
+
 # OpenConnect+
 
 **OpenConnect+** is a Windows-focused, community-maintained fork of **[OpenConnect GUI](https://gitlab.com/openconnect/openconnect-gui)**. It uses the upstream GUI **1.6.2** source baseline and the **OpenConnect 9.21** VPN engine.
@@ -82,7 +84,7 @@ OpenConnect+ would not exist without the work of the upstream projects and their
 - **OpenConnect GUI** — the graphical application this fork is derived from; upstream source and development: [GitLab: openconnect/openconnect-gui](https://gitlab.com/openconnect/openconnect-gui). The 1.6.2 source baseline is credited to the upstream project. Special thanks to **Nikos Mavrogiannopoulos** (author), **Ľubomír Carik** (maintainer, active 2016–2021), and all GUI contributors.
 - **OpenConnect** — the VPN engine used by this application; project documentation and source: [OpenConnect](https://www.infradead.org/openconnect/). Thanks to **David Woodhouse** and all OpenConnect contributors and maintainers.
 - **Qt** — the cross-platform application framework used by the GUI: [Qt Project](https://www.qt.io/) and [Qt source repositories](https://code.qt.io/). Thanks to the Qt developers and community.
-- **Wintun** — the Windows tunnel driver/library distributed separately by its upstream project: [Wintun](https://www.wintun.net/). Thanks to **Jason A. Donenfeld** and the Wintun/WireGuard contributors.
+- **Wintun** — the Windows tunnel component: [Wintun](https://www.wintun.net/). Thanks to **Jason A. Donenfeld** and the Wintun/WireGuard contributors. Important: the prebuilt `wintun.dll` from wintun.net is governed by a separate binary license, not the GPLv2 source license; it restricts modification and limits redistribution to stated conditions. It is therefore not an OSI-approved open-source binary. The current application source is public, but the current bundled binary set must not be described as wholly open source.
 - **MSYS2 / MinGW-w64** — Windows build toolchain and package environment: [MSYS2](https://www.msys2.org/) and [MinGW-w64](https://www.mingw-w64.org/).
 - **vpnc-scripts** — routing and DNS helper scripts used by OpenConnect: [vpnc-scripts](https://gitlab.com/openconnect/vpnc-scripts).
 
@@ -100,7 +102,7 @@ Read these files before modifying or redistributing the project:
 - [THIRD-PARTY-LICENSES/](THIRD-PARTY-LICENSES/) — third-party license texts available in this source tree.
 - [RELEASE-LICENSE-CHECKLIST.md](RELEASE-LICENSE-CHECKLIST.md) — outstanding source, relinking, and binary redistribution checks.
 
-The exact corresponding source/build materials for all bundled LGPL-covered runtime components and the Qt replacement/relinking mechanism must be verified for each binary release. A source-only repository publication does not by itself certify a binary package as compliant.
+The exact corresponding source/build materials for all bundled LGPL-covered runtime components and the Qt replacement/relinking mechanism must be verified for each binary release. The official prebuilt Wintun DLL also has a separate restrictive binary license and is not an OSI-approved open-source binary; a distribution advertised as wholly open source needs a different Wintun strategy. A source-only repository publication does not by itself certify a binary package as compliant.
 
 ## Contributing and reporting issues
 
@@ -196,7 +198,7 @@ OpenConnect+ بدون تلاش پروژه‌های پایه و مشارکت‌ک
 - **OpenConnect GUI** — پروژهٔ رابط گرافیکی که OpenConnect+ از آن منشعب شده است: [مخزن رسمی در GitLab](https://gitlab.com/openconnect/openconnect-gui). نسخهٔ 1.6.2 مبنای کد رابط گرافیکی این فورک است. سپاس ویژه از **Nikos Mavrogiannopoulos** (نویسنده)، **Ľubomír Carik** (نگه‌دارندهٔ پروژه و فعال در سال‌های ۲۰۱۶ تا ۲۰۲۱) و تمام مشارکت‌کنندگان OpenConnect GUI.
 - **OpenConnect** — موتور VPN مورد استفادهٔ این برنامه: [وب‌سایت و مستندات OpenConnect](https://www.infradead.org/openconnect/). از **David Woodhouse** و تمام توسعه‌دهندگان و نگه‌دارندگان OpenConnect بابت توسعه و نگه‌داری این موتور سپاسگزاریم.
 - **Qt** — چارچوب نرم‌افزاری مورد استفاده برای رابط گرافیکی: [پروژهٔ Qt](https://www.qt.io/) و [مخازن سورس Qt](https://code.qt.io/). از توسعه‌دهندگان و جامعهٔ Qt تشکر می‌کنیم.
-- **Wintun** — کتابخانه/درایور تونل ویندوز که به‌صورت مستقل از پروژهٔ بالادستی آن توزیع می‌شود: [Wintun](https://www.wintun.net/). از **Jason A. Donenfeld** و مشارکت‌کنندگان Wintun و WireGuard سپاسگزاریم.
+- **Wintun** — جزء تونل شبکهٔ ویندوز: [Wintun](https://www.wintun.net/). از **Jason A. Donenfeld** و مشارکت‌کنندگان Wintun و WireGuard سپاسگزاریم. نکتهٔ مهم: فایل باینری آمادهٔ `wintun.dll` که از وب‌سایت Wintun دریافت می‌شود، مجوزی مستقل از مجوز GPLv2 سورس دارد؛ این مجوز تغییر باینری را محدود می‌کند و بازتوزیع آن نیز تابع شروط مشخصی است. بنابراین این باینری، متن‌باز به معنای تأییدشده توسط OSI نیست. سورس OpenConnect+ عمومی است، اما مجموعهٔ باینری فعلی را نباید کاملاً متن‌باز معرفی کرد.
 - **MSYS2 / MinGW-w64** — ابزارها و محیط بسته‌بندی مورد استفاده برای ساخت نسخهٔ ویندوز: [MSYS2](https://www.msys2.org/) و [MinGW-w64](https://www.mingw-w64.org/).
 - **vpnc-scripts** — اسکریپت‌های کمکی مسیریابی و DNS مورد استفادهٔ OpenConnect: [پروژهٔ vpnc-scripts](https://gitlab.com/openconnect/vpnc-scripts).
 
@@ -214,8 +216,10 @@ OpenConnect+ بدون تلاش پروژه‌های پایه و مشارکت‌ک
 - [THIRD-PARTY-LICENSES/](THIRD-PARTY-LICENSES/) — متن مجوزهای شخص ثالث موجود در سورس.
 - [RELEASE-LICENSE-CHECKLIST.md](RELEASE-LICENSE-CHECKLIST.md) — بررسی‌های باقی‌مانده دربارهٔ سورس متناظر، امکان جایگزینی/پیوند مجدد و توزیع فایل‌های اجرایی.
 
-برای هر انتشار باینری باید سورس و اسکریپت‌های ساخت دقیق تمام کتابخانه‌های LGPL همراه، و سازوکار لازم برای جایگزینی/پیوند مجدد کتابخانه‌های Qt بررسی و فراهم شود. انتشار عمومی مخزن سورس به‌تنهایی به معنی تأیید رعایت تمام تعهدات توزیع فایل‌های اجرایی نیست.
+برای هر انتشار باینری باید سورس و اسکریپت‌های ساخت دقیق تمام کتابخانه‌های LGPL همراه، و سازوکار لازم برای جایگزینی/پیوند مجدد کتابخانه‌های Qt بررسی و فراهم شود. همچنین فایل آمادهٔ Wintun مجوز باینری جداگانه و محدودکننده‌ای دارد و به معنای متن‌باز مورد تأیید OSI نیست؛ برای معرفی کل بسته به‌عنوان کاملاً متن‌باز باید راهکار دیگری برای Wintun انتخاب شود. انتشار عمومی مخزن سورس به‌تنهایی به معنی تأیید رعایت تمام تعهدات توزیع فایل‌های اجرایی نیست.
 
 ## مشارکت و گزارش ایراد
 
 برای گزارش خطا و پیشنهاد قابلیت جدید از [بخش Issues در GitHub](https://github.com/ojooubeh/openconnect-plus/issues) استفاده کنید. در گزارش، نسخهٔ OpenConnect+، نسخهٔ ویندوز، نوع پروتکل/سرور VPN در صورت امکان و گزارش‌های پاک‌سازی‌شده را درج کنید. هرگز گذرواژه، کلید خصوصی، توکن احراز هویت یا تنظیمات حساس VPN را منتشر نکنید.
+
+[executed on device: Evenfall (7c4b5a15-9b45-4f06-81c2-48ee3e2ee67d)]
