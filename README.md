@@ -94,7 +94,7 @@ The expected SHA-256 is:
 ```
 
 User-specific VPN profiles, saved credentials and backup files are not included
-in the repository or corresponding-source archive.
+in the repository, corresponding-source archive, Installer or Portable package.
 
 The bundled Wintun 0.14.1 DLL is separately licensed under its official
 prebuilt-binaries license. The complete binary package is not represented as
