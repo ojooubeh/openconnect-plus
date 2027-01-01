@@ -78,6 +78,7 @@ set -e
 
 pacman --needed --noconfirm -S \
     git \
+    patch \
     unzip \
     curl \
     7zip \
@@ -128,6 +129,10 @@ set +e
 
 git clean -fdx
 git reset --hard ${OC_TAG}
+
+# MinGW-w64 14+ exposes the secure CRT declarations through <stdlib.h>
+# and no longer ships the legacy <sec_api/stdlib_s.h> header.
+patch --forward -p1 < "${ROOT_DIR}/contrib/patches/openconnect-9.21-mingw-secure-api.patch"
 
 set -e
 echo "hash:"
