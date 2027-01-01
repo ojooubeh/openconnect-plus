@@ -1,34 +1,38 @@
-# OpenConnect GUI
+# OpenConnect+
 
-[![Last Release:](https://img.shields.io/github/release/openconnect/openconnect-gui.svg)](https://github.com/openconnect/openconnect-gui/releases)
-[![Downloades](https://img.shields.io/github/downloads/openconnect/openconnect-gui/latest/total.svg)](https://github.com/openconnect/openconnect-gui/releases)
-[![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-blue.svg)](https://img.shields.io/badge/License-GPL%20v2-blue.svg)
-[![Join the chat at https://gitter.im/openconnect-gui/Lobby](https://badges.gitter.im/openconnect-gui/Lobby.svg)](https://gitter.im/openconnect-gui/Lobby?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge) 
-[![Build status](https://ci.appveyor.com/api/projects/status/hueumkrrgut9r3d7?svg=true)](https://ci.appveyor.com/project/horar/openconnect-gui)
+**OpenConnect+** is a community-maintained fork of the OpenConnect GUI, based on upstream GUI 1.6.2 and the OpenConnect 9.21 engine.
 
-This is the GUI client for openconnect VPN.
-This client is in beta testing phase. It cannot be assumed to provide
-the required security.
+This fork includes a refreshed application identity and icon, an independent Windows installation namespace, updated packaging, and **forced Perfect Forward Secrecy (PFS) for GUI-created VPN sessions**.
 
-Look to [OpenConnect-GUI](http://openconnect.github.io/openconnect-gui/) project webpage for detailed description, screen shots and other related projects.
+> PFS is requested by the client for every new session. The negotiated security properties still depend on the VPN server and its supported TLS configuration. This fork does not bypass certificate validation or make an unsupported server support PFS.
 
-## Development info
-- [Software requirements](docs/sw_requirements.md)
-- [Development with QtCreator](docs/dev_QtCreator.md)
-- [Command line compilation](docs/dev_commandLine.md)
+## Project links
 
-## Other
-- [Creating release package](docs/release.md)
-- [OpenConnect library compilation and dependencies](docs/openconnect.md)
-- [Web page maintenance](docs/webpage.md)
+- Source repository: https://github.com/ojooubeh/openconnect-plus
+- Releases and Windows installer: https://github.com/ojooubeh/openconnect-plus/releases
+- Issue tracker: https://github.com/ojooubeh/openconnect-plus/issues
+- Upstream OpenConnect GUI: https://gitlab.com/openconnect/openconnect-gui
+- OpenConnect engine: https://www.infradead.org/openconnect/
 
-If you are brave and you would like to try [upcoming development snapshots](https://goo.gl/P88mTi) of OpenConnect-GUI or [OpenConnect](https://www.infradead.org/openconnect/) for Windows. (I'm not developer on second mentioned project, but this GUI is based on this great project).
+## Fork version
 
-These are unofficial builds, without warranty, please don't complain... ;-)
+- OpenConnect+: 1.0.0
+- Upstream GUI base: 1.6.2
+- OpenConnect engine: 9.21
+- Windows install directory: `C:\Program Files\OpenConnect-Plus`
+- Executable: `openconnect-plus.exe`
 
-# License
-The content of this project itself is licensed under the [GNU General Public License v2](LICENSE.txt)
+## Licensing and attribution
 
+This project is derived from the OpenConnect GUI and retains the upstream GNU General Public License, version 2 or (at your option) any later version. Preserve all original copyright and license notices. See `LICENSE.txt` and `FORK-NOTICE.md`.
 
+## Building on Windows
 
+The CMake project uses the OpenConnect development and runtime archives in `external/`. They are build inputs, not committed source files. For the first public release, the matching archives should be attached as release assets and downloaded into `external/` before configuring the build. See `docs/build-openconnect-plus.md` for the current Windows build environment and packaging notes.
+
+---
+
+## Upstream project documentation
+
+The upstream project describes its goal as a simple graphical interface for enterprise VPN services. The original upstream README is preserved in README-UPSTREAM.md for historical context.
 

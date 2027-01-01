@@ -42,6 +42,9 @@ void Key::clear()
         gnutls_x509_privkey_deinit(this->privkey);
         privkey = nullptr;
         imported = false;
+    } else if (!this->url.isEmpty()) {
+        url.clear();
+        imported = false;
     }
 }
 
@@ -120,7 +123,7 @@ int Key::data_export(QByteArray& data)
     data.clear();
     if (this->url.isEmpty() == false) {
         /* export the URL */
-        data.append(this->url);
+        data.append(this->url.toUtf8());
         return 0;
     }
 
@@ -185,7 +188,7 @@ int Key::tmpfile_export(QString& filename)
 
     tmpfile.resize(0);
     filename = TMP_KEY_PREFIX;
-    tmpfile.setFileTemplate(filename);
+    tmpfile.setFileTemplate(QDir::tempPath() + filename);
 
     gnutls_datum_t out;
     int ret = gnutls_x509_privkey_export2(this->privkey, GNUTLS_X509_FMT_PEM, &out);

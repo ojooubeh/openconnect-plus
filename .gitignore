@@ -14,3 +14,13 @@ build-release*/
 _xxx/
 *.zip
 *.exe
+*.exe.sha512
+
+# generated build and package directories
+/build-*/
+/package-*/
+/_CPack_Packages/
+
+# Local package-signing configuration and generated backups
+.copr/
+*.backup-*
